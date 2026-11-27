@@ -80,6 +80,7 @@ const useAuthStore = create((set, get) => ({
                     return get()._syncGoogleWithBackend(idToken);
                 })
                 .catch((err) => {
+                    skipNextAuthStateSync = false;
                     console.error('Google redirect result error:', err);
                     set({ error: getErrorMessage(err) });
                     return null;
@@ -90,13 +91,20 @@ const useAuthStore = create((set, get) => ({
             set({ user: firebaseUser });
             if (firebaseUser) {
                 if (googleRedirectSyncPromise) {
+                    let redirectSyncResult = null;
                     try {
-                        await googleRedirectSyncPromise;
+                        redirectSyncResult = await googleRedirectSyncPromise;
                     } finally {
                         googleRedirectSyncPromise = null;
-                        set({ loading: false });
                     }
-                    return;
+
+                    // Redirect sign-in already synced the user with the backend.
+                    if (redirectSyncResult) {
+                        set({ loading: false });
+                        return;
+                    }
+                    // No redirect sign-in happened (normal page reload with an
+                    // existing Firebase session): fall through to the regular sync.
                 }
 
                 if (skipNextAuthStateSync) {
