@@ -107,7 +107,7 @@ export default function DashboardPage() {
                 <div className="dashboard-col-left">
                     <OnboardingChecklist
                         stats={stats?.stats}
-                        notificationDone={Boolean(dbUser?.notificationPrefs?.telegram || dbUser?.notificationPrefs?.webpush)}
+                        notificationDone={Boolean(dbUser?.notificationPrefs?.telegram || dbUser?.notificationPrefs?.email_new_proposal || dbUser?.notificationPrefs?.email_message || dbUser?.notificationPrefs?.email_deal_complete)}
                     />
                     {stats?.stats && Number(stats.stats.totalChannels || 0) === 0 && (
                         <section className="card starter-guide-card">
