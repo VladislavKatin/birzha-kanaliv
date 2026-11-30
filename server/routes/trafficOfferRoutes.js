@@ -1,4 +1,8 @@
 ﻿const router = require('express').Router();
+const { parsePagination, parseOptionalNonNegativeInt } = require('../utils/pagination');
+const { registerUuidParams } = require('../middleware/uuidParams');
+
+registerUuidParams(router, ['id']);
 const { sequelize, TrafficOffer, YouTubeAccount, User, TrafficMatch, ActionLog } = require('../models');
 const { Op } = require('sequelize');
 const auth = require('../middleware/auth');
@@ -160,11 +164,17 @@ router.post('/', auth, async (req, res) => {
 
 router.get('/', async (req, res) => {
     try {
-        const { type, niche, language, minSubs, maxSubs, page = 1, limit = 20, includeAll, status } = req.query;
+        const { type, niche, language, minSubs, maxSubs, includeAll, status } = req.query;
+        const { page, limit, offset } = parsePagination(req.query);
+        const minSubsValue = parseOptionalNonNegativeInt(minSubs);
+        const maxSubsValue = parseOptionalNonNegativeInt(maxSubs);
         const where = {};
         const includeAllEnabled = ['1', 'true', 'yes'].includes(String(includeAll || '').toLowerCase());
 
         if (status) {
+            if (!['open', 'matched', 'completed'].includes(status)) {
+                return res.status(400).json({ error: 'Invalid status filter' });
+            }
             where.status = status;
         }
 
@@ -178,13 +188,16 @@ router.get('/', async (req, res) => {
             });
         }
 
-        if (type) where.type = type;
+        if (type) {
+            if (!['subs', 'views'].includes(type)) {
+                return res.status(400).json({ error: 'Invalid type filter' });
+            }
+            where.type = type;
+        }
         if (niche) where.niche = niche;
         if (language) where.language = language;
-        if (minSubs) where.minSubscribers = { [Op.lte]: parseInt(minSubs) };
-        if (maxSubs) where.maxSubscribers = { [Op.gte]: parseInt(maxSubs) };
-
-        const offset = (parseInt(page) - 1) * parseInt(limit);
+        if (minSubsValue !== null) where.minSubscribers = { [Op.lte]: minSubsValue };
+        if (maxSubsValue !== null) where.maxSubscribers = { [Op.gte]: maxSubsValue };
 
         const { count, rows: offers } = await TrafficOffer.findAndCountAll({
             where,
@@ -217,7 +230,7 @@ router.get('/', async (req, res) => {
                 },
             ],
             order: [['createdAt', 'DESC']],
-            limit: parseInt(limit),
+            limit: limit,
             offset,
         });
 
@@ -225,9 +238,9 @@ router.get('/', async (req, res) => {
             offers,
             pagination: {
                 total: count,
-                page: parseInt(page),
-                limit: parseInt(limit),
-                pages: Math.ceil(count / parseInt(limit)),
+                page: page,
+                limit: limit,
+                pages: Math.ceil(count / limit),
             },
         });
     } catch (error) {
