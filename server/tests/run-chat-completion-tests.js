@@ -32,6 +32,7 @@ const { runTelegramTokenUnitTests } = require('./telegramToken.unit.spec');
 const { runUserMenuBadgesUnitTests } = require('./userMenuBadges.unit.spec');
 const { runUserMenuBadgesFunctionalTests } = require('./userMenuBadges.functional.spec');
 const { runOfferMultiMatchFunctionalTests } = require('./offerMultiMatch.functional.spec');
+const { runEmailServiceUnitTests } = require('./emailService.unit.spec');
 
 async function run() {
     const tests = [
@@ -69,6 +70,7 @@ async function run() {
         { name: 'unit: user menu badges endpoint manifest', fn: runUserMenuBadgesUnitTests },
         { name: 'functional: user menu badges flow', fn: runUserMenuBadgesFunctionalTests },
         { name: 'functional: offer multi-match flow', fn: runOfferMultiMatchFunctionalTests },
+        { name: 'unit: email notifications service', fn: runEmailServiceUnitTests },
     ];
 
     let failed = 0;
