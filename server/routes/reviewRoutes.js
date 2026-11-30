@@ -1,4 +1,7 @@
 const router = require('express').Router();
+const { registerUuidParams } = require('../middleware/uuidParams');
+
+registerUuidParams(router, ['channelId']);
 const { sequelize, Review, TrafficMatch, YouTubeAccount, User, ActionLog } = require('../models');
 const auth = require('../middleware/auth');
 const { listPublishedReviews } = require('../services/reviewReadService');
