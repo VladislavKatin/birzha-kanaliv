@@ -1,4 +1,5 @@
 ﻿const router = require('express').Router();
+const { sendEmailNotificationToUser } = require('../services/emailService');
 const { registerUuidParams } = require('../middleware/uuidParams');
 
 registerUuidParams(router, ['matchId']);
@@ -265,6 +266,15 @@ router.post('/:matchId/messages', auth, async (req, res) => {
                     partnerChannel.userId,
                     `Нове повідомлення у чаті обміну від "${senderChannel?.channelTitle || 'партнера'}".`
                 );
+                const senderTitle = senderChannel?.channelTitle || 'Партнер';
+                await sendEmailNotificationToUser(partnerChannel.userId, 'message', {
+                    subject: `Нове повідомлення від «${senderTitle}»`,
+                    title: 'Нове повідомлення в чаті обміну',
+                    text: `«${senderTitle}» написав вам у чаті обміну. Відкрийте чат, щоб відповісти.`,
+                    link: `/support/chats?thread=match-${req.params.matchId}`,
+                    actionLabel: 'Відкрити чат',
+                    throttleKey: `chat:${req.params.matchId}`,
+                });
             }
         } catch (notifyError) {
             logError('chat.message.telegram.notify.failed', {
@@ -326,6 +336,30 @@ router.post('/:matchId/complete', auth, async (req, res) => {
             initiatorConfirmed: match.initiatorConfirmed,
             targetConfirmed: match.targetConfirmed,
         });
+
+        try {
+            const counterChannelId = isInitiator ? match.targetChannelId : match.initiatorChannelId;
+            const counterChannel = await YouTubeAccount.findByPk(counterChannelId, { attributes: ['userId'] });
+            if (counterChannel?.userId && counterChannel.userId !== result.user.id) {
+                await sendEmailNotificationToUser(counterChannel.userId, 'deal_complete', match.status === 'completed'
+                    ? {
+                        subject: 'Обмін завершено',
+                        title: 'Обмін завершено',
+                        text: 'Обидві сторони підтвердили завершення обміну. Залиште відгук партнеру — це підвищує довіру до вашого каналу.',
+                        link: '/exchanges',
+                        actionLabel: 'Перейти до обмінів',
+                    }
+                    : {
+                        subject: 'Партнер підтвердив завершення обміну',
+                        title: 'Партнер підтвердив завершення обміну',
+                        text: 'Ваш партнер позначив обмін як виконаний. Перевірте результат і підтвердіть зі свого боку.',
+                        link: `/support/chats?thread=match-${match.id}`,
+                        actionLabel: 'Відкрити чат',
+                    });
+            }
+        } catch (notifyError) {
+            logError('chat.deal.complete.email.failed', { matchId: match.id, error: notifyError });
+        }
     } catch (error) {
         logError('chat.deal.complete.failed', {
             matchId: req.params?.matchId || null,
