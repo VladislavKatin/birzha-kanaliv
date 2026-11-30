@@ -1,4 +1,8 @@
 const router = require('express').Router();
+const { parsePagination, parseOptionalNonNegativeInt } = require('../utils/pagination');
+const { registerUuidParams } = require('../middleware/uuidParams');
+
+registerUuidParams(router, ['id']);
 const { sequelize, YouTubeAccount, Review, User, TrafficMatch, TrafficOffer, ActionLog } = require('../models');
 const { Op } = require('sequelize');
 const auth = require('../middleware/auth');
@@ -30,15 +34,16 @@ function isLegacyAutoFlagReason(flagReason) {
  */
 router.get('/', async (req, res) => {
     try {
-        const { niche, language, minSubs, maxSubs, page = 1, limit = 20 } = req.query;
+        const { niche, language, minSubs, maxSubs } = req.query;
+        const { page, limit, offset } = parsePagination(req.query);
+        const minSubsValue = parseOptionalNonNegativeInt(minSubs);
+        const maxSubsValue = parseOptionalNonNegativeInt(maxSubs);
         const where = { isFlagged: false };
 
         if (niche) where.niche = niche;
         if (language) where.language = language;
-        if (minSubs) where.subscribers = { ...where.subscribers, [Op.gte]: parseInt(minSubs) };
-        if (maxSubs) where.subscribers = { ...where.subscribers, [Op.lte]: parseInt(maxSubs) };
-
-        const offset = (parseInt(page) - 1) * parseInt(limit);
+        if (minSubsValue !== null) where.subscribers = { ...where.subscribers, [Op.gte]: minSubsValue };
+        if (maxSubsValue !== null) where.subscribers = { ...where.subscribers, [Op.lte]: maxSubsValue };
 
         const { count, rows: channels } = await YouTubeAccount.findAndCountAll({
             where,
@@ -48,7 +53,7 @@ router.get('/', async (req, res) => {
                 'niche', 'language', 'country', 'verified', 'isActive', 'connectedAt',
             ],
             order: [['subscribers', 'DESC']],
-            limit: parseInt(limit),
+            limit: limit,
             offset,
         });
 
@@ -56,9 +61,9 @@ router.get('/', async (req, res) => {
             channels,
             pagination: {
                 total: count,
-                page: parseInt(page),
-                limit: parseInt(limit),
-                pages: Math.ceil(count / parseInt(limit)),
+                page: page,
+                limit: limit,
+                pages: Math.ceil(count / limit),
             },
         });
     } catch (error) {
