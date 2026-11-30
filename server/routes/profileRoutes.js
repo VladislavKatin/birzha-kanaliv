@@ -2,8 +2,6 @@
 const { sequelize, User, YouTubeAccount, TrafficMatch, Review, ActionLog } = require('../models');
 const { Op } = require('sequelize');
 const auth = require('../middleware/auth');
-const path = require('path');
-const fs = require('fs');
 const { validate: isUuid } = require('uuid');
 const { createTelegramLinkToken } = require('../services/telegramLinkToken');
 const { getBotUsername, isTelegramConfigured, sendTelegramNotificationToUser, unlinkTelegramChatForUser } = require('../services/telegramService');
@@ -18,6 +16,31 @@ function normalizeIp(rawIp) {
     if (value.startsWith('::ffff:')) return value.replace('::ffff:', '');
     if (value === '::1') return '127.0.0.1';
     return value;
+}
+
+const AVATAR_MIME_TYPES = ['image/png', 'image/jpeg', 'image/webp', 'image/gif'];
+const AVATAR_MAX_BYTES = 2 * 1024 * 1024;
+
+function parseAvatarDataUrl(value) {
+    const match = /^data:(image\/[a-z0-9.+-]+);base64,([A-Za-z0-9+/=\s]+)$/i.exec(String(value || ''));
+    if (!match) return { error: 'Невірний формат зображення' };
+
+    const mimeType = match[1].toLowerCase() === 'image/jpg' ? 'image/jpeg' : match[1].toLowerCase();
+    if (!AVATAR_MIME_TYPES.includes(mimeType)) {
+        return { error: 'Дозволені формати: PNG, JPEG, WEBP, GIF' };
+    }
+
+    const buffer = Buffer.from(match[2].replace(/\s/g, ''), 'base64');
+    if (buffer.length === 0) return { error: 'Порожній файл' };
+    if (buffer.length > AVATAR_MAX_BYTES) return { error: 'Максимальний розмір файлу: 2MB' };
+
+    return { mimeType, buffer };
+}
+
+function resolvePublicApiBase(req) {
+    const fromEnv = String(process.env.PUBLIC_API_URL || '').trim().replace(/\/+$/, '');
+    if (fromEnv) return fromEnv;
+    return `${req.protocol}://${req.get('host')}`;
 }
 
 function resolveClientIp(req) {
@@ -209,25 +232,29 @@ router.post('/avatar', auth, async (req, res) => {
         const user = await getUser(req.firebaseUser.uid);
         if (!user) return res.status(404).json({ error: 'User not found' });
 
-        const { avatar } = req.body;
-        if (!avatar) return res.status(400).json({ error: 'No avatar data' });
+        const parsed = parseAvatarDataUrl(req.body?.avatar);
+        if (parsed.error) return res.status(400).json({ error: parsed.error });
 
-        const uploadsDir = path.join(__dirname, '..', 'uploads', 'avatars');
-        if (!fs.existsSync(uploadsDir)) fs.mkdirSync(uploadsDir, { recursive: true });
-
-        const ext = avatar.startsWith('data:image/png') ? 'png' : 'jpg';
-        const base64Data = avatar.replace(/^data:image\/\w+;base64,/, '');
-        const filename = `${user.id}.${ext}`;
-        fs.writeFileSync(path.join(uploadsDir, filename), base64Data, 'base64');
-
-        const photoURL = `/uploads/avatars/${filename}`;
+        // Avatars are stored in the database: the hosting disk is wiped on
+        // every restart, so files written to server/uploads were lost.
+        const photoURL = `${resolvePublicApiBase(req)}/api/profile/avatar/${user.id}?v=${Date.now()}`;
 
         await sequelize.transaction(async (transaction) => {
+            await sequelize.query(
+                `INSERT INTO user_avatars ("userId", "mimeType", data, "updatedAt")
+                 VALUES (:userId, :mimeType, :data, NOW())
+                 ON CONFLICT ("userId") DO UPDATE
+                 SET "mimeType" = EXCLUDED."mimeType", data = EXCLUDED.data, "updatedAt" = NOW()`,
+                {
+                    replacements: { userId: user.id, mimeType: parsed.mimeType, data: parsed.buffer },
+                    transaction,
+                },
+            );
             await user.update({ photoURL }, { transaction });
             await ActionLog.create({
                 userId: user.id,
                 action: 'profile_avatar_updated',
-                details: { filename },
+                details: { mimeType: parsed.mimeType, bytes: parsed.buffer.length },
                 ip: req.ip,
             }, { transaction });
         });
@@ -338,6 +365,32 @@ router.delete('/notifications/telegram-link', auth, async (req, res) => {
     } catch (error) {
         console.error('Telegram unlink error:', error);
         return res.status(500).json({ error: 'Failed to unlink telegram' });
+    }
+});
+
+router.get('/avatar/:userId', async (req, res) => {
+    try {
+        if (!isUuid(req.params.userId)) {
+            return res.status(404).json({ error: 'Not found' });
+        }
+
+        const [rows] = await sequelize.query(
+            'SELECT "mimeType", data FROM user_avatars WHERE "userId" = :userId LIMIT 1',
+            { replacements: { userId: req.params.userId } },
+        );
+        const avatar = rows?.[0];
+        if (!avatar) {
+            return res.status(404).json({ error: 'Not found' });
+        }
+
+        res.set('Content-Type', avatar.mimeType);
+        res.set('Cache-Control', 'public, max-age=86400');
+        // The site (birzha-kanaliv.biz.ua) loads this image from the API origin.
+        res.set('Cross-Origin-Resource-Policy', 'cross-origin');
+        return res.send(Buffer.isBuffer(avatar.data) ? avatar.data : Buffer.from(avatar.data));
+    } catch (error) {
+        console.error('Get avatar error:', error);
+        return res.status(500).json({ error: 'Failed to load avatar' });
     }
 });
 
