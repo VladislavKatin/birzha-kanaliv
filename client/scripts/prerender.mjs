@@ -387,8 +387,11 @@ const staticPages = [
 
 async function writeRoute(route, html) {
     const normalized = route === '/' ? '' : route.replace(/^\/+|\/+$/g, '');
+    // Write "/blog/slug" as "blog/slug.html" (not "blog/slug/index.html"):
+    // Cloudflare Pages serves "x.html" at "/x" directly, while "x/index.html"
+    // forces a 308 redirect to "/x/", which breaks canonical/sitemap URLs.
     const filePath = normalized
-        ? path.join(distDir, normalized, 'index.html')
+        ? path.join(distDir, `${normalized}.html`)
         : path.join(distDir, 'index.html');
 
     await fs.mkdir(path.dirname(filePath), { recursive: true });
