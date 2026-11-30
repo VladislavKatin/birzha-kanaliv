@@ -1,4 +1,5 @@
 const router = require('express').Router();
+const { sendEmailNotificationToUser } = require('../services/emailService');
 const { registerUuidParams } = require('../middleware/uuidParams');
 
 registerUuidParams(router, ['id']);
@@ -257,6 +258,13 @@ router.put('/:id/confirm', auth, async (req, res) => {
                     message: 'Both sides confirmed the exchange.',
                     link: '/exchanges',
                 });
+                await sendEmailNotificationToUser(counterChannel.userId, 'deal_complete', {
+                    subject: 'Обмін завершено',
+                    title: 'Обмін завершено',
+                    text: 'Обидві сторони підтвердили завершення обміну. Залиште відгук партнеру — це підвищує довіру до вашого каналу.',
+                    link: '/exchanges',
+                    actionLabel: 'Перейти до обмінів',
+                });
             }
         } else {
             const counterChannelId = isInitiator ? match.targetChannelId : match.initiatorChannelId;
@@ -267,6 +275,13 @@ router.put('/:id/confirm', auth, async (req, res) => {
                     title: 'Partner confirmed',
                     message: 'Partner confirmed completion. Please confirm from your side.',
                     link: '/swaps/outgoing',
+                });
+                await sendEmailNotificationToUser(counterChannel.userId, 'deal_complete', {
+                    subject: 'Партнер підтвердив завершення обміну',
+                    title: 'Партнер підтвердив завершення обміну',
+                    text: 'Ваш партнер позначив обмін як виконаний. Перевірте результат і підтвердіть зі свого боку.',
+                    link: `/support/chats?thread=match-${match.id}`,
+                    actionLabel: 'Відкрити чат',
                 });
             }
         }
