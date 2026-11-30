@@ -1,4 +1,5 @@
 ﻿const router = require('express').Router();
+const { sendEmailNotificationToUser } = require('../services/emailService');
 const { parsePagination, parseOptionalNonNegativeInt } = require('../utils/pagination');
 const { registerUuidParams } = require('../middleware/uuidParams');
 
@@ -495,6 +496,26 @@ router.post('/:id/respond', auth, async (req, res) => {
                 }
             } catch (notifyError) {
                 console.error('Telegram notify (new match) failed:', notifyError.message);
+            }
+
+            try {
+                const [targetChannel, initiatorChannel] = await Promise.all([
+                    YouTubeAccount.findByPk(payload.match.targetChannelId, { attributes: ['userId', 'channelTitle'] }),
+                    YouTubeAccount.findByPk(payload.match.initiatorChannelId, { attributes: ['channelTitle'] }),
+                ]);
+                if (targetChannel?.userId) {
+                    const initiatorTitle = initiatorChannel?.channelTitle || 'Інший канал';
+                    const targetTitle = targetChannel.channelTitle || 'ваш канал';
+                    await sendEmailNotificationToUser(targetChannel.userId, 'new_proposal', {
+                        subject: `Новий запит на обмін від «${initiatorTitle}»`,
+                        title: 'Новий запит на обмін',
+                        text: `Канал «${initiatorTitle}» пропонує обмін для каналу «${targetTitle}». Перегляньте запит і прийміть або відхиліть його.`,
+                        link: '/swaps/incoming',
+                        actionLabel: 'Переглянути запит',
+                    });
+                }
+            } catch (notifyError) {
+                console.error('Email notify (new match) failed:', notifyError.message);
             }
         }
 
