@@ -1,4 +1,7 @@
 ﻿const router = require('express').Router();
+const { registerUuidParams } = require('../middleware/uuidParams');
+
+registerUuidParams(router, ['id', 'userId']);
 const { Op } = require('sequelize');
 const auth = require('../middleware/auth');
 const admin = require('../middleware/admin');
