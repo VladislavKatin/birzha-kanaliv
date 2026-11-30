@@ -124,7 +124,11 @@ export default function EditProfilePage() {
 
             setAvatarPreview(String(base64));
             try {
-                await api.post('/profile/avatar', { avatar: base64 });
+                const response = await api.post('/profile/avatar', { avatar: base64 });
+                if (response?.data?.photoURL) {
+                    setAvatarPreview(response.data.photoURL);
+                }
+                refreshUserData();
                 toast.success('Аватар оновлено');
             } catch (error) {
                 toast.error(error?.response?.data?.error || 'Не вдалося завантажити аватар');
