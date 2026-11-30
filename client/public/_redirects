@@ -1,3 +1,14 @@
- /privacy-policy /privacy 301
- /index.html / 301
+/privacy-policy /privacy 301
+/index.html / 301
+# Pages used to be served at "/x/" (trailing slash) and browsers may have
+# cached the old permanent redirect "/x" -> "/x/". Serve the slash variant
+# directly (rewrite, not redirect) so those visitors never hit a redirect loop.
+# Canonical URLs stay without the trailing slash.
+/blog/:slug/ /blog/:slug 200
+/blog/ /blog 200
+/offers/ /offers 200
+/faq/ /faq 200
+/help/ /help 200
+/privacy/ /privacy 200
+/terms/ /terms 200
 /* /index.html 200
