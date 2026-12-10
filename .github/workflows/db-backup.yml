@@ -1,0 +1,72 @@
+name: Weekly DB backup
+
+# Dumps the Supabase Postgres database once a week and keeps it as an
+# encrypted workflow artifact for 90 days.
+#
+# The repository is public, so the dump is ALWAYS encrypted before upload:
+# anyone signed in to GitHub can download artifacts of a public repo.
+#
+# Needs two repository secrets (Settings -> Secrets and variables -> Actions):
+#   DATABASE_URL       Supabase "Session pooler" connection string (IPv4)
+#   BACKUP_PASSPHRASE  long random passphrase; keep a copy outside GitHub
+# Until both exist the job only prints a notice and succeeds.
+#
+# Restore:
+#   gpg --decrypt db-YYYY-MM-DD.sql.gz.gpg | gunzip | psql "$DATABASE_URL"
+
+on:
+  schedule:
+    - cron: '17 2 * * 0' # Sundays 02:17 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check secrets
+        id: check
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          BACKUP_PASSPHRASE: ${{ secrets.BACKUP_PASSPHRASE }}
+        run: |
+          if [ -z "$DATABASE_URL" ] || [ -z "$BACKUP_PASSPHRASE" ]; then
+            echo "::notice::DATABASE_URL or BACKUP_PASSPHRASE secret is missing, skipping backup."
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Dump and encrypt
+        if: steps.check.outputs.ready == 'true'
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          BACKUP_PASSPHRASE: ${{ secrets.BACKUP_PASSPHRASE }}
+        run: |
+          set -euo pipefail
+          name="db-$(date -u +%F).sql.gz.gpg"
+          # pg_dump from the official image works with any server version up to 17.
+          docker run --rm -e DATABASE_URL postgres:17-alpine \
+            sh -c 'pg_dump --no-owner --no-privileges "$DATABASE_URL"' \
+            | gzip -9 \
+            | gpg --batch --yes --symmetric --cipher-algo AES256 \
+                  --passphrase-fd 3 --output "$name" 3<<<"$BACKUP_PASSPHRASE"
+          size=$(stat -c %s "$name")
+          if [ "$size" -lt 1024 ]; then
+            echo "::error::Backup is suspiciously small ($size bytes)."
+            exit 1
+          fi
+          echo "BACKUP_FILE=$name" >> "$GITHUB_ENV"
+          echo "Backup $name: $size bytes"
+
+      - name: Upload encrypted backup
+        if: steps.check.outputs.ready == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ env.BACKUP_FILE }}
+          path: ${{ env.BACKUP_FILE }}
+          retention-days: 90
+          if-no-files-found: error
