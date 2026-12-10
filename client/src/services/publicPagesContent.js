@@ -245,8 +245,41 @@ export const PRIVACY_SECTIONS = [
         ],
     },
     {
-        title: '7. Контакти',
+        title: '7. Дані Google і YouTube',
+        paragraphs: [
+            'Щоб підключити канал, ви входите через Google і дозволяєте сервісу лише читати дані каналу. Ми запитуємо два дозволи: youtube.readonly (назва, аватар, опис і країна каналу, кількість підписників, переглядів і відео, список останніх відео) та yt-analytics.readonly (сумарні показники за 30 днів: перегляди, нові та втрачені підписники, середня тривалість перегляду, CTR карток).',
+            'Ці дані потрібні лише для того, щоб показати картку вашого каналу в каталозі й допомогти іншим авторам зрозуміти, чи підходить їм співпраця. Сервіс нічого не публікує, не змінює і не видаляє на вашому каналі.',
+        ],
+        bullets: [
+            'Ми не продаємо дані Google, не використовуємо їх для реклами і не передаємо третім особам, крім випадків, передбачених законом.',
+            'Ми не використовуємо дані Google для навчання моделей штучного інтелекту.',
+            'Токени доступу зберігаються лише на сервері сервісу, не показуються іншим користувачам і використовуються тільки для оновлення статистики каналу.',
+            'Коли ви видаляєте канал у розділі «Мої канали» або видаляєте акаунт, запис каналу разом із токенами видаляється з бази даних.',
+            'Відкликати доступ сервісу можна будь-коли на сторінці https://myaccount.google.com/permissions.',
+            'Використання та передача інформації, отриманої з Google API, відповідає Google API Services User Data Policy, зокрема вимогам Limited Use.',
+            'Сервіс використовує YouTube API Services. Підключаючи канал, ви погоджуєтеся з Умовами використання YouTube (https://www.youtube.com/t/terms). Як Google обробляє дані, описано в Політиці конфіденційності Google (https://policies.google.com/privacy).',
+        ],
+    },
+    {
+        title: '8. Контакти',
         paragraphs: ['З питань конфіденційності пишіть на vladkatintam@gmail.com.'],
+    },
+    {
+        title: 'Google user data (English summary)',
+        paragraphs: [
+            'Birzha Kanaliv (birzha-kanaliv.biz.ua) is a free service that helps YouTube creators find partners for collaborations. To connect a channel, the user signs in with Google and grants two read-only scopes: youtube.readonly (channel title, avatar, description, country, subscriber, view and video counts, list of recent videos) and yt-analytics.readonly (30-day totals: views, subscribers gained and lost, average view duration, card click rate).',
+            'This data is used only to show the channel card in the public catalog and to help other creators judge whether a collaboration fits. The service never publishes, edits or deletes anything on the user\'s channel.',
+        ],
+        bullets: [
+            'We do not sell Google user data, use it for advertising, or share it with third parties except where required by law.',
+            'We do not use Google user data to train artificial intelligence or machine learning models.',
+            'Access tokens are kept on our server only, are never shown to other users, and are used only to refresh channel statistics.',
+            'When a user removes a channel in "My channels" or deletes the account, the channel record and its tokens are deleted from our database.',
+            'Users can revoke access at any time at https://myaccount.google.com/permissions.',
+            'Birzha Kanaliv\'s use and transfer of information received from Google APIs adheres to the Google API Services User Data Policy, including the Limited Use requirements.',
+            'This service uses YouTube API Services. By connecting a channel, users agree to the YouTube Terms of Service (https://www.youtube.com/t/terms). Google\'s handling of data is described in the Google Privacy Policy (https://policies.google.com/privacy).',
+            'Contact: vladkatintam@gmail.com.',
+        ],
     },
 ];
 
@@ -276,7 +309,8 @@ export const TERMS_SECTIONS = [
     {
         title: '4. Підключення YouTube-каналу',
         bullets: [
-            'Канал підключається через офіційний вхід Google і YouTube (OAuth).',
+            'Канал підключається через офіційний вхід Google і YouTube (OAuth) з дозволом лише на читання даних каналу.',
+            'Сервіс використовує YouTube API Services, тому, підключаючи канал, ви також погоджуєтеся з Умовами використання YouTube (https://www.youtube.com/t/terms).',
             'Ви підтверджуєте право керувати каналом, який додаєте до сервісу.',
             'Платформа може оновлювати статистику каналу, щоб каталог показував актуальні дані.',
         ],
