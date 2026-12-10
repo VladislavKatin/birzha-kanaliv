@@ -94,8 +94,8 @@ export default function OfferDetailsPage() {
             description: normalizeOfferDescription(offer.description, safeChannelTitle) || `Пропозиція обміну для каналу ${safeChannelTitle}.`,
             keywords: [
                 'пропозиція обміну youtube',
-                'обмін підписниками',
-                'обмін переглядами',
+                'обмін аудиторією youtube',
+                'колаборація youtube',
                 safeChannelTitle,
             ],
             path: `/offers/${offer.id}`,

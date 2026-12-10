@@ -116,6 +116,15 @@
     line-height: 1.78;
 }
 
+.blog-section-list {
+    margin: 0 0 12px;
+    padding-left: 22px;
+    color: #334155;
+    line-height: 1.7;
+    display: grid;
+    gap: 6px;
+}
+
 .blog-section-figure {
     margin: 0 0 14px;
     border: 1px solid #d9e8f8;

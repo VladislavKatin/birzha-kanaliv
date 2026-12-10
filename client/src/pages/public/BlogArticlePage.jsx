@@ -115,7 +115,7 @@ export default function BlogArticlePage() {
             description: article.seoDescription,
             keywords: article.keywords,
             path: `/blog/${article.slug}`,
-            image: article.coverImage,
+            image: article.ogImage || article.coverImage,
             imageAlt: article.coverAlt,
             type: 'article',
         });
@@ -193,6 +193,13 @@ export default function BlogArticlePage() {
                                         {section.paragraphs.map((paragraph) => (
                                             <p key={paragraph}>{paragraph}</p>
                                         ))}
+                                        {Array.isArray(section.bullets) && section.bullets.length > 0 ? (
+                                            <ul className="blog-section-list">
+                                                {section.bullets.map((item) => (
+                                                    <li key={item}>{item}</li>
+                                                ))}
+                                            </ul>
+                                        ) : null}
                                     </section>
                                     );
                                 })}
