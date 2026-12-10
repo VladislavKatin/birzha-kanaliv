@@ -1,17 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-label="Оптимізація конверсії сторінки офера">
-  <defs>
-    <linearGradient id="cover-12" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#0b5ed7"/>
-      <stop offset="100%" stop-color="#0891b2"/>
-    </linearGradient>
-  </defs>
-  <rect width="1200" height="630" fill="url(#cover-12)"/>
-  <rect x="62" y="62" width="1076" height="506" rx="28" fill="rgba(10,16,35,0.40)" stroke="rgba(255,255,255,0.24)"/>
-  <rect x="735" y="170" width="280" height="170" rx="20" fill="none" stroke="#cffafe" opacity="0.45"/>
-            <circle cx="775" cy="215" r="16" fill="#cffafe" opacity="0.9"/>
-            <path d="M760 300 L980 300" stroke="#cffafe" stroke-width="8" opacity="0.7"/>
-            <path d="M760 340 L920 340" stroke="#cffafe" stroke-width="8" opacity="0.55"/>
-  <text x="96" y="144" fill="#dbeafe" font-size="26" font-weight="700" font-family="Segoe UI, Arial, sans-serif">Біржа Каналів • CONTENT</text>
-  <text x="96" y="224" fill="#ffffff" font-size="38" font-weight="800" font-family="Segoe UI, Arial, sans-serif">Оптимізація конверсії сторінки офера</text>
-  <text x="96" y="390" fill="#f8fafc" font-size="23" font-weight="500" font-family="Segoe UI, Arial, sans-serif">SEO-матеріал про обмін YouTube-аудиторією</text>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-label="Чому на вашу пропозицію обміну не відповідають: 7 виправлень"><defs><linearGradient id="gc2" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#4338ca"/><stop offset="100%" stop-color="#7c3aed"/></linearGradient></defs><rect width="1200" height="630" fill="url(#gc2)"/><circle cx="1120" cy="670" r="260" fill="#ffffff" opacity="0.06"/><circle cx="60" cy="-40" r="180" fill="#ffffff" opacity="0.05"/><rect x="56" y="56" width="1088" height="518" rx="30" fill="#0a1023" opacity="0.28"/><text x="96" y="122" fill="#fbbf24" font-size="24" font-weight="700" font-family="Segoe UI, Arial, DejaVu Sans, sans-serif" letter-spacing="1">БІРЖА КАНАЛІВ • БЛОГ</text><text x="96" y="200.0" fill="#ffffff" font-size="44" font-weight="800" font-family="Segoe UI, Arial, DejaVu Sans, sans-serif">Чому на вашу пропозицію</text><text x="96" y="253.68" fill="#ffffff" font-size="44" font-weight="800" font-family="Segoe UI, Arial, DejaVu Sans, sans-serif">обміну не відповідають:</text><text x="96" y="307.36" fill="#ffffff" font-size="44" font-weight="800" font-family="Segoe UI, Arial, DejaVu Sans, sans-serif">7 виправлень</text><text x="96" y="385" fill="#e2e8f0" font-size="24" font-weight="500" font-family="Segoe UI, Arial, DejaVu Sans, sans-serif">YouTube · Конверсія · Обмін</text><rect x="96" y="512" width="220" height="8" rx="4" fill="#fbbf24"/><rect x="780" y="180" width="251.99999999999997" height="99.0" rx="22" fill="#ffffff"/><polygon points="820,279.0 820,309.0 860,279.0" fill="#ffffff"/><rect x="810" y="215" width="180.0" height="14" rx="7" fill="#cbd5e1"/><rect x="810" y="245" width="125.99999999999999" height="14" rx="7" fill="#cbd5e1"/><rect x="860.8" y="331.5" width="244.8" height="85.8" rx="22" fill="#fbbf24"/><polygon points="1076.8,417.3 1076.8,447.3 1055.2,417.3" fill="#fbbf24"/><rect x="878.8" y="354.6" width="162.0" height="14" rx="7" fill="#ffffff"/><rect x="878.8" y="382.6" width="108.0" height="14" rx="7" fill="#ffffff"/></svg>

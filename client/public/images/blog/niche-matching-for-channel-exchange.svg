@@ -1,12 +1,1 @@
-﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" role="img" aria-labelledby="t d">
-  <title id="t">Нішевий матчинг каналів</title>
-  <desc id="d">Ілюстрація матчингу каналів за нішами</desc>
-  <rect width="1280" height="720" fill="#F4F9FF"/>
-  <circle cx="260" cy="220" r="120" fill="#005BBB" fill-opacity="0.15"/>
-  <circle cx="640" cy="220" r="120" fill="#FFD500" fill-opacity="0.35"/>
-  <circle cx="1020" cy="220" r="120" fill="#005BBB" fill-opacity="0.15"/>
-  <rect x="120" y="380" width="1040" height="220" rx="24" fill="#ffffff" stroke="#D7E7FF"/>
-  <line x1="260" y1="320" x2="640" y2="380" stroke="#005BBB" stroke-width="8"/>
-  <line x1="640" y1="320" x2="1020" y2="380" stroke="#005BBB" stroke-width="8"/>
-  <text x="160" y="520" font-family="Segoe UI, Arial" font-size="44" font-weight="700" fill="#0B1A33">Niche Matching for Better Exchanges</text>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-label="Як знайти партнера зі схожою аудиторією: пошук за нішею для обміну"><defs><linearGradient id="gc0" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0a4f9f"/><stop offset="100%" stop-color="#2563eb"/></linearGradient></defs><rect width="1200" height="630" fill="url(#gc0)"/><circle cx="1120" cy="670" r="260" fill="#ffffff" opacity="0.06"/><circle cx="60" cy="-40" r="180" fill="#ffffff" opacity="0.05"/><rect x="56" y="56" width="1088" height="518" rx="30" fill="#0a1023" opacity="0.28"/><text x="96" y="122" fill="#ffd500" font-size="24" font-weight="700" font-family="Segoe UI, Arial, DejaVu Sans, sans-serif" letter-spacing="1">БІРЖА КАНАЛІВ • БЛОГ</text><text x="96" y="200.0" fill="#ffffff" font-size="44" font-weight="800" font-family="Segoe UI, Arial, DejaVu Sans, sans-serif">Як знайти партнера зі</text><text x="96" y="253.68" fill="#ffffff" font-size="44" font-weight="800" font-family="Segoe UI, Arial, DejaVu Sans, sans-serif">схожою аудиторією: пошук</text><text x="96" y="307.36" fill="#ffffff" font-size="44" font-weight="800" font-family="Segoe UI, Arial, DejaVu Sans, sans-serif">за нішею для обміну</text><text x="96" y="385" fill="#e2e8f0" font-size="24" font-weight="500" font-family="Segoe UI, Arial, DejaVu Sans, sans-serif">Ніша · Матчинг · YouTube</text><rect x="96" y="512" width="220" height="8" rx="4" fill="#ffd500"/><circle cx="915.0" cy="295.0" r="89.10000000000001" fill="#ffffff" stroke="#ffd500" stroke-width="14"/><line x1="981.0" y1="361.0" x2="1065.4" y2="440.4" stroke="#ffffff" stroke-width="22" stroke-linecap="round"/><circle cx="915.0" cy="295.0" r="33.0" fill="#ffd500"/><polygon points="904.44,280.15 904.44,309.85 931.5,295.0" fill="#ffffff"/></svg>

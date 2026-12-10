@@ -1,15 +1,1 @@
-﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" role="img" aria-labelledby="t d">
-  <title id="t">Pre-collab аудит</title>
-  <desc id="d">Чеклист попереднього аудиту каналу</desc>
-  <rect width="1280" height="720" fill="#0E2A47"/>
-  <rect x="140" y="80" width="1000" height="560" rx="28" fill="#ffffff"/>
-  <rect x="210" y="160" width="860" height="72" rx="12" fill="#F2F7FF"/>
-  <rect x="210" y="260" width="860" height="72" rx="12" fill="#F2F7FF"/>
-  <rect x="210" y="360" width="860" height="72" rx="12" fill="#F2F7FF"/>
-  <rect x="210" y="460" width="860" height="72" rx="12" fill="#F2F7FF"/>
-  <circle cx="240" cy="196" r="14" fill="#005BBB"/>
-  <circle cx="240" cy="296" r="14" fill="#005BBB"/>
-  <circle cx="240" cy="396" r="14" fill="#FFD500"/>
-  <circle cx="240" cy="496" r="14" fill="#FFD500"/>
-  <text x="210" y="610" font-family="Segoe UI, Arial" font-size="42" font-weight="700" fill="#0B1A33">Pre-collab Audit Checklist</text>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-label="Що перевірити в каналі партнера перед обміном: 10-хвилинний аудит"><defs><linearGradient id="gc5" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#065f46"/><stop offset="100%" stop-color="#16a34a"/></linearGradient></defs><rect width="1200" height="630" fill="url(#gc5)"/><circle cx="1120" cy="670" r="260" fill="#ffffff" opacity="0.06"/><circle cx="60" cy="-40" r="180" fill="#ffffff" opacity="0.05"/><rect x="56" y="56" width="1088" height="518" rx="30" fill="#0a1023" opacity="0.28"/><text x="96" y="122" fill="#fde047" font-size="24" font-weight="700" font-family="Segoe UI, Arial, DejaVu Sans, sans-serif" letter-spacing="1">БІРЖА КАНАЛІВ • БЛОГ</text><text x="96" y="200.0" fill="#ffffff" font-size="44" font-weight="800" font-family="Segoe UI, Arial, DejaVu Sans, sans-serif">Що перевірити в каналі</text><text x="96" y="253.68" fill="#ffffff" font-size="44" font-weight="800" font-family="Segoe UI, Arial, DejaVu Sans, sans-serif">партнера перед обміном:</text><text x="96" y="307.36" fill="#ffffff" font-size="44" font-weight="800" font-family="Segoe UI, Arial, DejaVu Sans, sans-serif">10-хвилинний аудит</text><text x="96" y="385" fill="#e2e8f0" font-size="24" font-weight="500" font-family="Segoe UI, Arial, DejaVu Sans, sans-serif">Аудит · YouTube · Колаборації</text><rect x="96" y="512" width="220" height="8" rx="4" fill="#fde047"/><circle cx="850.0" cy="315.0" r="64" fill="#ffffff"/><circle cx="850.0" cy="302.2" r="21.12" fill="#fde047"/><path d="M811.6 354.68 Q850.0 318.2 888.4 354.68" fill="#fde047"/><circle cx="1030.0" cy="315.0" r="64" fill="#ffffff"/><circle cx="1030.0" cy="302.2" r="21.12" fill="#065f46"/><path d="M991.6 354.68 Q1030.0 318.2 1068.4 354.68" fill="#065f46"/><line x1="911.2" y1="293.0" x2="968.8" y2="293.0" stroke="#ffffff" stroke-width="7" stroke-linecap="round"/><polygon points="968.8,293.0 949.0,302.6 949.0,283.4" fill="#ffffff"/><line x1="968.8" y1="337.0" x2="911.2" y2="337.0" stroke="#fde047" stroke-width="7" stroke-linecap="round"/><polygon points="911.2,337.0 931.0,327.4 931.0,346.6" fill="#fde047"/></svg>

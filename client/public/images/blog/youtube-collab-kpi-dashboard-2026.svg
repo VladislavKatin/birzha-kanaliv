@@ -1,18 +1,1 @@
-﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" role="img" aria-labelledby="t d">
-  <title id="t">KPI дашборд YouTube-обмінів</title>
-  <desc id="d">Синьо-жовта обкладинка з графіками та KPI-картками</desc>
-  <defs>
-    <linearGradient id="bg" x1="0" x2="1" y1="0" y2="1">
-      <stop offset="0%" stop-color="#005BBB"/>
-      <stop offset="100%" stop-color="#FFD500"/>
-    </linearGradient>
-  </defs>
-  <rect width="1280" height="720" fill="url(#bg)"/>
-  <rect x="90" y="90" width="1100" height="540" rx="28" fill="#ffffff" fill-opacity="0.92"/>
-  <rect x="150" y="150" width="260" height="110" rx="16" fill="#E8F1FF"/>
-  <rect x="430" y="150" width="260" height="110" rx="16" fill="#E8F1FF"/>
-  <rect x="710" y="150" width="260" height="110" rx="16" fill="#E8F1FF"/>
-  <rect x="150" y="300" width="820" height="250" rx="16" fill="#F8FBFF" stroke="#CFE3FF"/>
-  <polyline points="190,500 300,450 420,470 560,400 710,360 900,320" fill="none" stroke="#005BBB" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
-  <text x="150" y="610" font-family="Segoe UI, Arial" font-size="44" font-weight="700" fill="#0B1A33">KPI Dashboard for Channel Exchange</text>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-label="Які цифри дивитися після обміну аудиторією: 5 показників замість десятків"><defs><linearGradient id="gc5" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#065f46"/><stop offset="100%" stop-color="#16a34a"/></linearGradient></defs><rect width="1200" height="630" fill="url(#gc5)"/><circle cx="1120" cy="670" r="260" fill="#ffffff" opacity="0.06"/><circle cx="60" cy="-40" r="180" fill="#ffffff" opacity="0.05"/><rect x="56" y="56" width="1088" height="518" rx="30" fill="#0a1023" opacity="0.28"/><text x="96" y="122" fill="#fde047" font-size="24" font-weight="700" font-family="Segoe UI, Arial, DejaVu Sans, sans-serif" letter-spacing="1">БІРЖА КАНАЛІВ • БЛОГ</text><text x="96" y="200.0" fill="#ffffff" font-size="38" font-weight="800" font-family="Segoe UI, Arial, DejaVu Sans, sans-serif">Які цифри дивитися після</text><text x="96" y="246.36" fill="#ffffff" font-size="38" font-weight="800" font-family="Segoe UI, Arial, DejaVu Sans, sans-serif">обміну аудиторією: 5</text><text x="96" y="292.72" fill="#ffffff" font-size="38" font-weight="800" font-family="Segoe UI, Arial, DejaVu Sans, sans-serif">показників замість десятків</text><text x="96" y="363" fill="#e2e8f0" font-size="24" font-weight="500" font-family="Segoe UI, Arial, DejaVu Sans, sans-serif">YouTube · KPI · Аналітика</text><rect x="96" y="512" width="220" height="8" rx="4" fill="#fde047"/><circle cx="850.0" cy="315.0" r="64" fill="#ffffff"/><circle cx="850.0" cy="302.2" r="21.12" fill="#fde047"/><path d="M811.6 354.68 Q850.0 318.2 888.4 354.68" fill="#fde047"/><circle cx="1030.0" cy="315.0" r="64" fill="#ffffff"/><circle cx="1030.0" cy="302.2" r="21.12" fill="#065f46"/><path d="M991.6 354.68 Q1030.0 318.2 1068.4 354.68" fill="#065f46"/><line x1="911.2" y1="293.0" x2="968.8" y2="293.0" stroke="#ffffff" stroke-width="7" stroke-linecap="round"/><polygon points="968.8,293.0 949.0,302.6 949.0,283.4" fill="#ffffff"/><line x1="968.8" y1="337.0" x2="911.2" y2="337.0" stroke="#fde047" stroke-width="7" stroke-linecap="round"/><polygon points="911.2,337.0 931.0,327.4 931.0,346.6" fill="#fde047"/></svg>

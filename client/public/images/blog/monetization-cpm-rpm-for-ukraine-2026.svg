@@ -1,17 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-label="YouTube monetization CPM and RPM">
-  <defs>
-    <linearGradient id="bg2" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#0b1220"/>
-      <stop offset="100%" stop-color="#1e293b"/>
-    </linearGradient>
-  </defs>
-  <rect width="1200" height="630" fill="url(#bg2)"/>
-  <rect x="70" y="80" width="1060" height="470" rx="26" fill="#0f172a" stroke="#334155"/>
-  <polyline points="140,430 270,410 400,380 530,340 660,320 790,300 920,260 1040,220" fill="none" stroke="#94a3b8" stroke-width="8"/>
-  <polyline points="140,470 270,450 400,420 530,370 660,330 790,290 920,240 1040,180" fill="none" stroke="#005bbb" stroke-width="8"/>
-  <line x1="130" y1="500" x2="1050" y2="500" stroke="#475569" stroke-width="3"/>
-  <line x1="130" y1="140" x2="130" y2="500" stroke="#475569" stroke-width="3"/>
-  <text x="160" y="190" fill="#94a3b8" font-family="Arial, sans-serif" font-size="28" font-weight="700">CPM</text>
-  <text x="160" y="240" fill="#005bbb" font-family="Arial, sans-serif" font-size="28" font-weight="700">RPM</text>
-  <text x="70" y="575" fill="#ffffff" font-family="Arial, sans-serif" font-size="42" font-weight="700">CPM vs RPM: Real Revenue Logic 2026</text>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-label="CPM і RPM на YouTube: скільки реально заробляє автор і від чого це залежить"><defs><linearGradient id="gc7" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#334155"/><stop offset="100%" stop-color="#0f172a"/></linearGradient></defs><rect width="1200" height="630" fill="url(#gc7)"/><circle cx="1120" cy="670" r="260" fill="#ffffff" opacity="0.06"/><circle cx="60" cy="-40" r="180" fill="#ffffff" opacity="0.05"/><rect x="56" y="56" width="1088" height="518" rx="30" fill="#0a1023" opacity="0.28"/><text x="96" y="122" fill="#38bdf8" font-size="24" font-weight="700" font-family="Segoe UI, Arial, DejaVu Sans, sans-serif" letter-spacing="1">БІРЖА КАНАЛІВ • БЛОГ</text><text x="96" y="200.0" fill="#ffffff" font-size="38" font-weight="800" font-family="Segoe UI, Arial, DejaVu Sans, sans-serif">CPM і RPM на YouTube:</text><text x="96" y="246.36" fill="#ffffff" font-size="38" font-weight="800" font-family="Segoe UI, Arial, DejaVu Sans, sans-serif">скільки реально заробляє</text><text x="96" y="292.72" fill="#ffffff" font-size="38" font-weight="800" font-family="Segoe UI, Arial, DejaVu Sans, sans-serif">автор і від чого це залежить</text><text x="96" y="363" fill="#e2e8f0" font-size="24" font-weight="500" font-family="Segoe UI, Arial, DejaVu Sans, sans-serif">Монетизація · YouTube · Аналітика</text><rect x="96" y="512" width="220" height="8" rx="4" fill="#38bdf8"/><rect x="770" y="160" width="340" height="310" rx="18" fill="#ffffff" opacity="0.15"/><polyline points="796,402 860,358 924,373 988,300 1052,257 1090,214" fill="none" stroke="#ffffff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><polyline points="796,402 860,358 924,373 988,300 1052,257 1090,214" fill="none" stroke="#38bdf8" stroke-width="4"/></svg>
