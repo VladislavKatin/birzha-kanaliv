@@ -150,6 +150,16 @@ function renderBlogListPage() {
 }
 
 function renderBlogArticlePage(article) {
+    // Internal links to related articles help search engines discover and
+    // rank the whole blog, not only the pages linked from /blog.
+    const related = (article.relatedSlugs || [])
+        .map((relatedSlug) => getBlogArticleBySlug(relatedSlug))
+        .filter(Boolean)
+        .slice(0, 4);
+    const relatedMarkup = related.length > 0
+        ? `<ul>${related.map((item) => `<li><a href="/blog/${escapeAttribute(item.slug)}">${escapeHtml(item.title)}</a></li>`).join('')}</ul>`
+        : '';
+
     const faqMarkup = Array.isArray(article.faq) && article.faq.length > 0
         ? `
             <section>
@@ -177,12 +187,16 @@ function renderBlogArticlePage(article) {
                     <section>
                         <h2>${escapeHtml(section.heading)}</h2>
                         ${section.paragraphs.map((paragraph) => `<p>${escapeHtml(paragraph)}</p>`).join('\n')}
+                        ${Array.isArray(section.bullets) && section.bullets.length > 0
+                            ? `<ul>${section.bullets.map((item) => `<li>${escapeHtml(item)}</li>`).join('')}</ul>`
+                            : ''}
                     </section>
                 `).join('\n')}
                 ${faqMarkup}
                 <section>
                     <h2>Читайте також</h2>
-                    <p><a href="/blog">Повернутися до блогу</a></p>
+                    ${relatedMarkup}
+                    <p><a href="/blog">Усі статті блогу</a></p>
                 </section>
             </article>
         </main>
@@ -229,7 +243,7 @@ const staticPages = [
         seo: buildSeoPayload({
             title: 'Каталог пропозицій YouTube-обміну | Біржа Каналів',
             description: 'Каталог відкритих пропозицій для YouTube-обміну: пошук партнерів за нішею, мовою та розміром каналу.',
-            keywords: ['каталог youtube обмінів', 'пропозиції youtube', 'обмін підписниками', 'обмін переглядами'],
+            keywords: ['каталог youtube обмінів', 'пропозиції youtube', 'обмін аудиторією youtube', 'колаборації youtube'],
             path: '/offers',
             type: 'website',
         }),
@@ -246,7 +260,7 @@ const staticPages = [
                 {
                     title: 'Що є в каталозі',
                     paragraphs: [
-                        'Публічний каталог показує відкриті пропозиції каналів, які шукають партнерів для обміну підписниками або переглядами.',
+                        'Публічний каталог показує відкриті пропозиції каналів, які шукають партнерів для обміну аудиторією: взаємних рекомендацій, спільних відео та колаборацій.',
                         'Після авторизації ви можете надіслати пропозицію зі свого каналу та продовжити угоду в захищеному workflow платформи.',
                     ],
                 },
@@ -399,7 +413,7 @@ async function writeRoute(route, html) {
 }
 
 async function writeBlogSitemap() {
-    const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${blogArticles.map((article) => `    <url>\n        <loc>https://birzha-kanaliv.biz.ua/blog/${article.slug}</loc>\n        <lastmod>${article.publishedAtIso}</lastmod>\n        <changefreq>monthly</changefreq>\n        <priority>0.7</priority>\n    </url>`).join('\n')}\n</urlset>\n`;
+    const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${blogArticles.map((article) => `    <url>\n        <loc>https://birzha-kanaliv.biz.ua/blog/${article.slug}</loc>\n        <lastmod>${article.updatedAtIso || article.publishedAtIso}</lastmod>\n        <changefreq>monthly</changefreq>\n        <priority>0.7</priority>\n    </url>`).join('\n')}\n</urlset>\n`;
     await fs.writeFile(path.join(distDir, 'sitemap-blog.xml'), xml, 'utf8');
 }
 
@@ -419,9 +433,10 @@ async function writePagesSitemap() {
 }
 
 async function writeSitemapIndex() {
-    const blogLastmod = blogArticles.reduce((latest, article) => (
-        article.publishedAtIso > latest ? article.publishedAtIso : latest
-    ), buildDate);
+    const blogLastmod = blogArticles.reduce((latest, article) => {
+        const modified = article.updatedAtIso || article.publishedAtIso;
+        return modified > latest ? modified : latest;
+    }, buildDate);
 
     const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n    <sitemap>\n        <loc>https://birzha-kanaliv.biz.ua/sitemap-pages.xml</loc>\n        <lastmod>${buildDate}</lastmod>\n    </sitemap>\n    <sitemap>\n        <loc>https://birzha-kanaliv.biz.ua/sitemap-blog.xml</loc>\n        <lastmod>${blogLastmod}</lastmod>\n    </sitemap>\n</sitemapindex>\n`;
     await fs.writeFile(path.join(distDir, 'sitemap.xml'), xml, 'utf8');
@@ -438,7 +453,7 @@ for (const article of blogArticles) {
         description: article.seoDescription,
         keywords: article.keywords,
         path: `/blog/${article.slug}`,
-        image: article.coverImage,
+        image: article.ogImage || article.coverImage,
         imageAlt: article.coverAlt,
         type: 'article',
     });
