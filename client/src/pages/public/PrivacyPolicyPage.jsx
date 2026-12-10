@@ -1,9 +1,10 @@
-﻿import { useEffect } from 'react';
+import { useEffect } from 'react';
 import PublicLayout from '../../components/layout/PublicLayout';
 import { applyPageSeo } from '../../services/seo';
+import { PRIVACY_SECTIONS, PRIVACY_UPDATED_AT } from '../../services/publicPagesContent';
 import './PrivacyPolicyPage.css';
 
-const updatedAt = '16 лютого 2026';
+const updatedAt = PRIVACY_UPDATED_AT;
 
 export default function PrivacyPolicyPage() {
     useEffect(() => {
@@ -30,53 +31,21 @@ export default function PrivacyPolicyPage() {
                     </header>
 
                     <article className="privacy-card">
-                        <h2>1. Які дані ми збираємо</h2>
-                        <ul>
-                            <li>Дані облікового запису: email, ім&apos;я профілю, технічний ідентифікатор користувача.</li>
-                            <li>Дані YouTube-каналу: назва, avatar, опис, базова статистика та метрики активності.</li>
-                            <li>Дані взаємодії: запити на обмін, статуси угод, історія відгуків та повідомлень у чатах.</li>
-                            <li>Технічні журнали: IP-адреса, user-agent, час запиту, службові помилки та події безпеки.</li>
-                        </ul>
-
-                        <h2>2. Мета обробки даних</h2>
-                        <ul>
-                            <li>Реєстрація, авторизація та підтримка роботи облікового запису.</li>
-                            <li>Публікація пропозицій обміну та відображення релевантної аналітики каналів.</li>
-                            <li>Організація комунікації між користувачами і адміністрацією.</li>
-                            <li>Антифрод, аудит подій та захист інфраструктури платформи.</li>
-                        </ul>
-
-                        <h2>3. Правові підстави</h2>
-                        <p>
-                            Ми обробляємо персональні дані на підставі виконання договору про надання сервісу,
-                            законного інтересу для безпеки платформи, а також вашої згоди там, де це необхідно.
-                        </p>
-
-                        <h2>4. Передача даних третім сторонам</h2>
-                        <ul>
-                            <li>Іншим користувачам відображаються лише публічні дані, які ви самі опублікували.</li>
-                            <li>Постачальники інфраструктури отримують дані лише в обсязі, потрібному для роботи сервісу.</li>
-                            <li>Уповноваженим органам — тільки у випадках, передбачених законом.</li>
-                        </ul>
-
-                        <h2>5. Захист і зберігання</h2>
-                        <ul>
-                            <li>Рольовий контроль доступу (user/admin) та аудит критичних дій.</li>
-                            <li>Транзакційна обробка чутливих операцій для цілісності даних.</li>
-                            <li>Журнали безпеки та резервні копії для відновлення сервісу.</li>
-                        </ul>
-
-                        <h2>6. Ваші права</h2>
-                        <ul>
-                            <li>Отримати доступ до персональних даних та оновити їх.</li>
-                            <li>Подати запит на видалення акаунту і даних у межах законних вимог.</li>
-                            <li>Обмежити окремі типи обробки та відкликати згоду там, де застосовно.</li>
-                        </ul>
-
-                        <h2>7. Контакти</h2>
-                        <p>
-                            Із питань конфіденційності: <a href="mailto:vladkatintam@gmail.com">vladkatintam@gmail.com</a>.
-                        </p>
+                        {PRIVACY_SECTIONS.map((section) => (
+                            <section key={section.title}>
+                                <h2>{section.title}</h2>
+                                {(section.paragraphs || []).map((paragraph) => (
+                                    <p key={paragraph}>{paragraph}</p>
+                                ))}
+                                {Array.isArray(section.bullets) && section.bullets.length > 0 && (
+                                    <ul>
+                                        {section.bullets.map((item) => (
+                                            <li key={item}>{item}</li>
+                                        ))}
+                                    </ul>
+                                )}
+                            </section>
+                        ))}
                     </article>
                 </div>
             </section>

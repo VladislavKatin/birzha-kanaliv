@@ -1,4 +1,4 @@
-﻿import { useEffect } from 'react';
+import { useEffect } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import {
     ArrowRight,
@@ -19,125 +19,31 @@ import PublicLayout from '../../components/layout/PublicLayout';
 import { HOME_FEATURED_BLOG_PREVIEWS } from '../../services/blogFeaturedPreviews';
 import { getLandingCtaPaths, getLandingMetricsSummary } from '../../services/homeLanding';
 import {
+    HOME_FACTS,
+    HOME_FAQ,
+    HOME_FEATURES,
+    HOME_PERSONAS,
+    HOME_STEPS,
+} from '../../services/publicPagesContent';
+import {
     applyPageSeo,
     applyJsonLd,
     buildBlogCollectionJsonLd,
+    buildFaqPageJsonLd,
     buildOrganizationJsonLd,
     buildWebsiteJsonLd,
 } from '../../services/seo';
 import './HomePage.css';
 
-const steps = [
-    {
-        num: '01',
-        icon: UserRoundPlus,
-        title: 'Реєстрація',
-        desc: 'Увійдіть через Google та підключіть свій YouTube-канал за 30 секунд.',
-    },
-    {
-        num: '02',
-        icon: Rocket,
-        title: 'Створіть пропозицію',
-        desc: 'Вкажіть формат обміну, нішу, мову та бажані параметри партнера.',
-    },
-    {
-        num: '03',
-        icon: Search,
-        title: 'Знайдіть партнера',
-        desc: 'Система показує релевантні канали, а ви швидко погоджуєте умови.',
-    },
-    {
-        num: '04',
-        icon: Handshake,
-        title: 'Зростайте разом',
-        desc: 'Підтверджуйте обмін та фіксуйте результат із прозорим lifecycle.',
-    },
-];
+const stepIcons = [UserRoundPlus, Rocket, Search, Handshake];
+const steps = HOME_STEPS.map((step, index) => ({ ...step, icon: stepIcons[index] }));
 
-const features = [
-    {
-        icon: ShieldCheck,
-        title: 'Верифікація каналів',
-        desc: 'Кожен канал перевіряється перед участю в обмінах.',
-    },
-    {
-        icon: BarChart3,
-        title: 'Прозора аналітика',
-        desc: 'Оцінюйте релевантність партнера за метриками і динамікою.',
-    },
-    {
-        icon: BadgeCheck,
-        title: 'Рейтинг довіри',
-        desc: 'Репутація формується з історії успішних обмінів.',
-    },
-    {
-        icon: RefreshCcw,
-        title: 'Керований процес',
-        desc: 'Кожен етап угоди має статус та контроль обох сторін.',
-    },
-    {
-        icon: MessageCircleMore,
-        title: 'Вбудований чат',
-        desc: 'Усі деталі партнерства в одному вікні без сторонніх месенджерів.',
-    },
-    {
-        icon: Languages,
-        title: 'Нішева мережа',
-        desc: 'Працюйте з українською аудиторією або виходьте на нові ринки.',
-    },
-];
+const featureIcons = [ShieldCheck, BarChart3, BadgeCheck, RefreshCcw, MessageCircleMore, Languages];
+const features = HOME_FEATURES.map((feature, index) => ({ ...feature, icon: featureIcons[index] }));
 
-const stats = [
-    { value: '500+', label: 'Каналів' },
-    { value: '1 200+', label: 'Обмінів' },
-    { value: '4.8', label: 'Середній рейтинг' },
-    { value: '15+', label: 'Ніш' },
-];
-
-const personas = [
-    {
-        title: 'Для авторів-початківців',
-        desc: 'Швидкий старт, перші партнерства і стабільний social proof без сірого трафіку.',
-    },
-    {
-        title: 'Для команд та студій',
-        desc: 'Керуйте кількома каналами, централізуйте домовленості та контроль прогресу.',
-    },
-    {
-        title: 'Для нішевих медіа',
-        desc: 'Фокус на якості аудиторії та довгострокових колабораціях.',
-    },
-];
-
-const faq = [
-    {
-        q: 'Це безпечно для каналу?',
-        a: 'Так. Ви працюєте з перевіреними учасниками, а угоди мають взаємне підтвердження.',
-    },
-    {
-        q: 'Чи можна працювати з кількома каналами?',
-        a: 'Так. Доступний multi-channel сценарій: окремий канал для кожної дії в платформі.',
-    },
-    {
-        q: 'Скільки часу до першого обміну?',
-        a: 'Зазвичай першу релевантну угоду знаходять протягом перших 24-72 годин.',
-    },
-];
-
-const outcomes = [
-    {
-        metric: '3x',
-        label: 'швидше знаходять релевантного партнера',
-    },
-    {
-        metric: '94%',
-        label: 'угод доходять до взаємного підтвердження',
-    },
-    {
-        metric: '< 2 хв',
-        label: 'на створення нової пропозиції',
-    },
-];
+const stats = HOME_FACTS;
+const personas = HOME_PERSONAS;
+const faq = HOME_FAQ;
 
 export default function HomePage() {
     const navigate = useNavigate();
@@ -170,6 +76,7 @@ export default function HomePage() {
         applyJsonLd('home-blog-schema', buildBlogCollectionJsonLd(featuredArticles));
         applyJsonLd('home-organization-schema', buildOrganizationJsonLd());
         applyJsonLd('home-website-schema', buildWebsiteJsonLd());
+        applyJsonLd('home-faq-schema', buildFaqPageJsonLd(faq, '/'));
     }, [featuredArticles]);
 
     useEffect(() => {
@@ -200,7 +107,7 @@ export default function HomePage() {
                                 швидко та безпечно
                             </h1>
                             <p className="hero-subtitle">
-                                Сучасна біржа партнерств для українських YouTube-каналів: від першого контакту до підтвердженого результату.
+                                Безкоштовний сервіс для українських YouTube-каналів: знайдіть партнера своєї ніші, домовтеся про колаборацію і підтвердьте результат.
                             </p>
                             <div className="hero-actions">
                                 <button className="hero-btn primary" onClick={() => navigate(authPath)}>
@@ -215,23 +122,14 @@ export default function HomePage() {
                         <div className="hero-panel" aria-label="Platform highlights">
                             <h3>Що всередині платформи</h3>
                             <ul>
-                                <li>Smart matching за нішею, мовою та форматом</li>
-                                <li>Прозорий swap lifecycle по етапах</li>
-                                <li>Realtime-чат і миттєві сповіщення</li>
-                                <li>Рейтинг довіри та контроль якості угод</li>
+                                <li>Пошук партнерів за нішею, мовою та форматом</li>
+                                <li>Статуси угоди від заявки до відгуку</li>
+                                <li>Чат і сповіщення в реальному часі</li>
+                                <li>Рейтинг довіри за історією обмінів</li>
                             </ul>
                             <div className="hero-panel-metric">
-                                <strong>+27%</strong>
-                                <span>середнє зростання охоплення за 30 днів для активних користувачів</span>
-                            </div>
-                            <div className="hero-panel-divider" />
-                            <div className="hero-panel-outcomes">
-                                {outcomes.map((item) => (
-                                    <div key={item.label} className="hero-outcome">
-                                        <strong>{item.metric}</strong>
-                                        <span>{item.label}</span>
-                                    </div>
-                                ))}
+                                <strong>Безкоштовно</strong>
+                                <span>без плати за участь, пропозиції чи угоди</span>
                             </div>
                         </div>
                     </div>
@@ -239,7 +137,7 @@ export default function HomePage() {
 
                 <section className="social-proof-section" data-metric-groups={metricsSummary.statCount}>
                     <div className="section-inner">
-                        <p className="social-proof-title">Платформі довіряють креатори у нішах:</p>
+                        <p className="social-proof-title">Шукайте партнерів у своїй ніші:</p>
                         <div className="social-proof-tags">
                             <span>Education</span>
                             <span>Gaming</span>
@@ -337,7 +235,7 @@ export default function HomePage() {
                             <ul>
                                 <li>Каталог релевантних пропозицій і швидкий відгук</li>
                                 <li>Прозорі метрики, рейтинги та історія взаємодії</li>
-                                <li>Керований процес від запиту до фінального review</li>
+                                <li>Зрозумілий процес від запиту до відгуку</li>
                             </ul>
                         </div>
                     </div>
@@ -409,7 +307,7 @@ export default function HomePage() {
                                 Зареєструватися безкоштовно
                             </button>
                             <button className="hero-btn secondary" onClick={() => navigate(offersPath)}>
-                                Подивитись приклади угод
+                                Переглянути каталог
                             </button>
                         </div>
                     </div>

@@ -1,5 +1,5 @@
-﻿import { useCallback, useEffect, useMemo, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useCallback, useEffect, useMemo, useState } from 'react';
+import { Link, useNavigate } from 'react-router-dom';
 import toast from 'react-hot-toast';
 import PublicLayout from '../../components/layout/PublicLayout';
 import OfferPreviewModal from '../../components/offers/OfferPreviewModal';
@@ -21,6 +21,7 @@ import {
     prepareOffersForCatalog,
 } from '../../services/publicOffers';
 import { applyPageSeo } from '../../services/seo';
+import { OFFERS_INTRO } from '../../services/publicPagesContent';
 import './OffersCatalogPage.css';
 
 function getApiErrorMessage(error, fallbackMessage) {
@@ -133,7 +134,7 @@ export default function OffersCatalogPage() {
                 <div className="offers-catalog-inner">
                     <header className="offers-catalog-header">
                         <h1>Каталог пропозицій обміну</h1>
-                        <p>Переглядайте канали та пропонуйте обмін. Для відправки пропозиції потрібна авторизація.</p>
+                        <p>{OFFERS_INTRO.intro}</p>
                     </header>
 
                     <div className="offers-catalog-filters">
@@ -229,6 +230,22 @@ export default function OffersCatalogPage() {
                             ))}
                         </div>
                     )}
+
+                    <div className="offers-catalog-guide">
+                        {OFFERS_INTRO.sections.map((section) => (
+                            <section key={section.title}>
+                                <h2>{section.title}</h2>
+                                {section.paragraphs.map((paragraph) => (
+                                    <p key={paragraph}>{paragraph}</p>
+                                ))}
+                            </section>
+                        ))}
+                        <p>
+                            Як підготувати канал до співпраці, читайте у{' '}
+                            <Link to="/blog/obmin-trafikom-youtube-pravyla">статті про правила обміну трафіком</Link>
+                            {' '}та в <Link to="/blog">блозі</Link>.
+                        </p>
+                    </div>
                 </div>
             </section>
 
