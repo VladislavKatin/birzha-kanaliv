@@ -16,6 +16,20 @@ import {
     getBlogArticleBySlug,
 } from '../src/services/blogArticles.js';
 import { HOME_FEATURED_BLOG_PREVIEWS } from '../src/services/blogFeaturedPreviews.js';
+import {
+    FAQ_ITEMS,
+    HELP_SECTIONS,
+    HOME_FACTS,
+    HOME_FAQ,
+    HOME_FEATURES,
+    HOME_PERSONAS,
+    HOME_STEPS,
+    OFFERS_INTRO,
+    PRIVACY_SECTIONS,
+    PRIVACY_UPDATED_AT,
+    TERMS_SECTIONS,
+    TERMS_UPDATED_AT,
+} from '../src/services/publicPagesContent.js';
 
 const distDir = path.resolve('dist');
 const templatePath = path.join(distDir, 'index.html');
@@ -88,16 +102,46 @@ function articleCard(article) {
     `;
 }
 
-function renderPageShell({ heading, intro, sections = [], links = [] }) {
-    const sectionMarkup = sections.map((section) => `
+const SITE_NAV_LINKS = [
+    { href: '/', label: 'Головна' },
+    { href: '/offers', label: 'Каталог пропозицій' },
+    { href: '/blog', label: 'Блог' },
+    { href: '/faq', label: 'Питання та відповіді' },
+    { href: '/help', label: 'Довідка' },
+];
+
+function renderSiteNav(currentPath) {
+    const items = SITE_NAV_LINKS
+        .filter((item) => item.href !== currentPath)
+        .map((item) => `<li><a href="${escapeAttribute(item.href)}">${escapeHtml(item.label)}</a></li>`)
+        .join('');
+    return `<nav aria-label="Розділи сайту"><ul>${items}</ul></nav>`;
+}
+
+function renderSections(sections = []) {
+    return sections.map((section) => `
         <section>
             <h2>${escapeHtml(section.title)}</h2>
-            ${section.paragraphs.map((paragraph) => `<p>${escapeHtml(paragraph)}</p>`).join('\n')}
+            ${(section.paragraphs || []).map((paragraph) => `<p>${escapeHtml(paragraph)}</p>`).join('\n')}
+            ${Array.isArray(section.bullets) && section.bullets.length > 0
+                ? `<ul>${section.bullets.map((item) => `<li>${escapeHtml(item)}</li>`).join('')}</ul>`
+                : ''}
         </section>
     `).join('\n');
+}
 
+function renderQuestions(items = []) {
+    return items.map((item) => `
+        <article>
+            <h3>${escapeHtml(item.q)}</h3>
+            <p>${escapeHtml(item.a)}</p>
+        </article>
+    `).join('\n');
+}
+
+function renderPageShell({ path: currentPath, heading, intro, meta = '', body = '', links = [] }) {
     const linksMarkup = links.length > 0
-        ? `<nav><ul>${links.map((item) => `<li><a href="${escapeAttribute(item.href)}">${escapeHtml(item.label)}</a></li>`).join('')}</ul></nav>`
+        ? `<ul>${links.map((item) => `<li><a href="${escapeAttribute(item.href)}">${escapeHtml(item.label)}</a></li>`).join('')}</ul>`
         : '';
 
     return `
@@ -105,34 +149,56 @@ function renderPageShell({ heading, intro, sections = [], links = [] }) {
             <header>
                 <h1>${escapeHtml(heading)}</h1>
                 <p>${escapeHtml(intro)}</p>
+                ${meta ? `<p>${escapeHtml(meta)}</p>` : ''}
             </header>
+            ${body}
             ${linksMarkup}
-            ${sectionMarkup}
+            ${renderSiteNav(currentPath)}
         </main>
     `;
 }
 
 function renderHomePage() {
     const featured = HOME_FEATURED_BLOG_PREVIEWS.map(articleCard).join('\n');
+    const featuredSlugs = new Set(HOME_FEATURED_BLOG_PREVIEWS.map((item) => item.slug));
+    const moreArticles = blogPreviews
+        .filter((item) => !featuredSlugs.has(item.slug))
+        .slice(0, 9)
+        .map((item) => `<li><a href="/blog/${escapeAttribute(item.slug)}">${escapeHtml(item.title)}</a></li>`)
+        .join('');
+
     return `
         <main style="max-width:1120px;margin:0 auto;padding:48px 20px;font-family:Arial,sans-serif;line-height:1.6;color:#102a43;">
             <section>
                 <h1>Біржа Каналів - біржа YouTube-обмінів для українських креаторів</h1>
-                <p>Платформа для безпечних колаборацій, пошуку партнерів, керування угодами та органічного росту YouTube-каналу.</p>
+                <p>Безкоштовний сервіс для українських YouTube-каналів: знайдіть партнера своєї ніші, домовтеся про колаборацію і підтвердьте результат.</p>
                 <p><a href="/offers">Перейти до каталогу пропозицій</a> | <a href="/blog">Перейти до блогу</a></p>
+                <ul>${HOME_FACTS.map((item) => `<li><strong>${escapeHtml(item.value)}</strong> ${escapeHtml(item.label)}</li>`).join('')}</ul>
             </section>
             <section>
-                <h2>Що дає платформа</h2>
-                <ul>
-                    <li>Пошук релевантних партнерів за нішею, мовою та форматом.</li>
-                    <li>Прозорий цикл обміну: заявка, погодження, виконання, відгук.</li>
-                    <li>Публічний блог з практичними матеріалами для росту YouTube-каналу.</li>
-                </ul>
+                <h2>Кому підходить</h2>
+                ${HOME_PERSONAS.map((item) => `<h3>${escapeHtml(item.title)}</h3><p>${escapeHtml(item.desc)}</p>`).join('\n')}
+            </section>
+            <section>
+                <h2>Як це працює</h2>
+                <ol>${HOME_STEPS.map((item) => `<li><strong>${escapeHtml(item.title)}.</strong> ${escapeHtml(item.desc)}</li>`).join('')}</ol>
+            </section>
+            <section>
+                <h2>Що є на платформі</h2>
+                ${HOME_FEATURES.map((item) => `<h3>${escapeHtml(item.title)}</h3><p>${escapeHtml(item.desc)}</p>`).join('\n')}
             </section>
             <section>
                 <h2>Рекомендовані статті</h2>
                 ${featured}
+                <h3>Ще з блогу</h3>
+                <ul>${moreArticles}</ul>
+                <p><a href="/blog">Усі статті блогу</a></p>
             </section>
+            <section>
+                <h2>Поширені питання</h2>
+                ${renderQuestions(HOME_FAQ)}
+            </section>
+            ${renderSiteNav('/')}
         </main>
     `;
 }
@@ -145,6 +211,7 @@ function renderBlogListPage() {
                 <p>Практичні статті про YouTube-колаборації, монетизацію, trust score, SEO і системний ріст каналу.</p>
             </header>
             ${blogPreviews.map(articleCard).join('\n')}
+            ${renderSiteNav('/blog')}
         </main>
     `;
 }
@@ -199,6 +266,7 @@ function renderBlogArticlePage(article) {
                     <p><a href="/blog">Усі статті блогу</a></p>
                 </section>
             </article>
+            ${renderSiteNav('')}
         </main>
     `;
 }
@@ -217,6 +285,7 @@ const staticPages = [
             buildBlogCollectionJsonLd(HOME_FEATURED_BLOG_PREVIEWS),
             buildOrganizationJsonLd(),
             buildWebsiteJsonLd(),
+            buildFaqPageJsonLd(HOME_FAQ, '/'),
         ],
         render: renderHomePage,
     },
@@ -254,20 +323,14 @@ const staticPages = [
             ]),
         ],
         render: () => renderPageShell({
-            heading: 'Каталог пропозицій YouTube-обміну',
-            intro: 'Переглядайте відкриті пропозиції, фільтруйте партнерів за нішею та знаходьте релевантні канали для безпечного обміну аудиторією.',
-            sections: [
-                {
-                    title: 'Що є в каталозі',
-                    paragraphs: [
-                        'Публічний каталог показує відкриті пропозиції каналів, які шукають партнерів для обміну аудиторією: взаємних рекомендацій, спільних відео та колаборацій.',
-                        'Після авторизації ви можете надіслати пропозицію зі свого каналу та продовжити угоду в захищеному workflow платформи.',
-                    ],
-                },
-            ],
+            path: '/offers',
+            heading: OFFERS_INTRO.heading,
+            intro: OFFERS_INTRO.intro,
+            body: renderSections(OFFERS_INTRO.sections.map((section) => ({ title: section.title, paragraphs: section.paragraphs }))),
             links: [
                 { href: '/auth', label: 'Увійти через Google' },
-                { href: '/blog', label: 'Читайте блог для креаторів' },
+                { href: '/blog/obmin-trafikom-youtube-pravyla', label: 'Що дозволено при обміні трафіком на YouTube' },
+                { href: '/blog/vzayemnyi-pr-youtube-kanaliv', label: 'Взаємний піар YouTube-каналів' },
             ],
         }),
     },
@@ -281,28 +344,13 @@ const staticPages = [
             type: 'website',
         }),
         jsonLd: [
-            buildFaqPageJsonLd([
-                { q: 'Це безпечно для каналу?', a: 'Так. Ви працюєте з перевіреними учасниками, а угоди мають взаємне підтвердження.' },
-                { q: 'Чи можна працювати з кількома каналами?', a: 'Так. Платформа підтримує сценарій роботи з кількома каналами.' },
-                { q: 'Скільки часу до першого обміну?', a: 'Перші релевантні угоди часто знаходять протягом 24-72 годин.' },
-            ], '/faq'),
+            buildFaqPageJsonLd(FAQ_ITEMS, '/faq'),
         ],
         render: () => renderPageShell({
+            path: '/faq',
             heading: 'FAQ Біржа Каналів',
-            intro: 'Короткі відповіді про безпеку, пошук партнерів, авторизацію та процес YouTube-обміну.',
-            sections: [
-                {
-                    title: 'Основні питання',
-                    paragraphs: [
-                        'Платформа призначена для безпечного та контрольованого обміну аудиторією між YouTube-каналами.',
-                        'Авторизація виконується через Google, а дії всередині системи прив’язуються до конкретного користувача та каналу.',
-                    ],
-                },
-            ],
-            links: [
-                { href: '/help', label: 'Help Center' },
-                { href: '/offers', label: 'Каталог пропозицій' },
-            ],
+            intro: 'Відповіді на найпоширеніші запитання про платформу Біржа Каналів.',
+            body: `<section>${renderQuestions(FAQ_ITEMS)}</section>`,
         }),
     },
     {
@@ -315,28 +363,18 @@ const staticPages = [
             type: 'website',
         }),
         jsonLd: [
-            buildFaqPageJsonLd([
-                { q: 'Як увійти на платформу?', a: 'Увійдіть через Google на сторінці авторизації.' },
-                { q: 'Як знайти партнера?', a: 'Використовуйте публічний каталог пропозицій та фільтри за нішею і мовою.' },
-                { q: 'Як працює підтвердження обміну?', a: 'Кожна сторона підтверджує виконання у workflow платформи.' },
-            ], '/help'),
+            buildFaqPageJsonLd(HELP_SECTIONS.flatMap((section) => section.items), '/help'),
         ],
         render: () => renderPageShell({
+            path: '/help',
             heading: 'Help Center',
-            intro: 'Довідка по авторизації, роботі з каналами, каталогом пропозицій і процесом обміну.',
-            sections: [
-                {
-                    title: 'Початок роботи',
-                    paragraphs: [
-                        'Спочатку увійдіть через Google, після чого зможете працювати з публічним каталогом та внутрішнім кабінетом.',
-                        'Після авторизації доступні створення пропозицій, відповіді на офери, чат та історія угод.',
-                    ],
-                },
-            ],
-            links: [
-                { href: '/auth', label: 'Увійти' },
-                { href: '/faq', label: 'Поширені питання' },
-            ],
+            intro: 'Інструкції та відповіді на ключові питання про роботу платформи.',
+            body: HELP_SECTIONS.map((section) => `
+                <section>
+                    <h2>${escapeHtml(section.title)}</h2>
+                    ${renderQuestions(section.items)}
+                </section>
+            `).join('\n'),
         }),
     },
     {
@@ -355,17 +393,11 @@ const staticPages = [
             ]),
         ],
         render: () => renderPageShell({
+            path: '/privacy',
             heading: 'Privacy Policy',
-            intro: 'Коротка сторінка про обробку персональних даних, авторизацію та безпеку на Біржа Каналів.',
-            sections: [
-                {
-                    title: 'Персональні дані',
-                    paragraphs: [
-                        'Платформа використовує дані, необхідні для авторизації, роботи профілю та виконання YouTube-обмінів.',
-                        'Для публічних SEO-сторінок ця сторінка описує рамку використання даних і посилання на повний застосунок.',
-                    ],
-                },
-            ],
+            intro: 'Ця Політика конфіденційності пояснює, як сервіс «Біржа Каналів» збирає, використовує, зберігає та захищає персональні дані користувачів.',
+            meta: `Останнє оновлення: ${PRIVACY_UPDATED_AT}`,
+            body: renderSections(PRIVACY_SECTIONS),
         }),
     },
     {
@@ -384,17 +416,11 @@ const staticPages = [
             ]),
         ],
         render: () => renderPageShell({
+            path: '/terms',
             heading: 'Terms of Service',
-            intro: 'Базові правила використання Біржа Каналів для креаторів, каналів і партнерських взаємодій.',
-            sections: [
-                {
-                    title: 'Правила роботи',
-                    paragraphs: [
-                        'Користувачі відповідають за достовірність даних акаунта, якість взаємодії та дотримання правил платформи.',
-                        'Публічні сторінки надають пошуковим системам зрозумілий опис сервісу та його базових умов використання.',
-                    ],
-                },
-            ],
+            intro: 'Ці Умови використання регулюють доступ до сервісу «Біржа Каналів» та правила роботи користувачів на платформі.',
+            meta: `Останнє оновлення: ${TERMS_UPDATED_AT}`,
+            body: renderSections(TERMS_SECTIONS),
         }),
     },
 ];
