@@ -1,17 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="560" viewBox="0 0 1200 560" role="img" aria-label="Red flags в угодах обміну каналами — 1. Базова стратегія для теми: red flags в угодах обміну каналами">
-  <defs>
-    <linearGradient id="section-25" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#1d4ed8"/>
-      <stop offset="100%" stop-color="#dc2626"/>
-    </linearGradient>
-  </defs>
-  <rect width="1200" height="560" fill="url(#section-25)"/>
-  <rect x="46" y="46" width="1108" height="468" rx="24" fill="rgba(10,16,35,0.46)" stroke="rgba(255,255,255,0.20)"/>
-  <text x="90" y="140" fill="#dbeafe" font-size="22" font-weight="700" font-family="Segoe UI, Arial, sans-serif">Red flags в угодах обміну каналами</text>
-  <text x="90" y="198" fill="#ffffff" font-size="34" font-weight="800" font-family="Segoe UI, Arial, sans-serif">1. Базова стратегія для теми: red flags в угодах обміну каналами</text>
-  <text x="90" y="248" fill="#f1f5f9" font-size="22" font-weight="500" font-family="Segoe UI, Arial, sans-serif">Практичний блок аналітики, логіки та SEO-візуалу</text>
-  <rect x="560" y="252" width="30" height="38" rx="6" fill="#fecaca" opacity="0.4"/><rect x="612" y="235" width="30" height="55" rx="6" fill="#fecaca" opacity="0.48000000000000004"/><rect x="664" y="218" width="30" height="72" rx="6" fill="#fecaca" opacity="0.56"/><rect x="716" y="201" width="30" height="89" rx="6" fill="#fecaca" opacity="0.64"/><rect x="768" y="184" width="30" height="106" rx="6" fill="#fecaca" opacity="0.72"/><rect x="820" y="167" width="30" height="123" rx="6" fill="#fecaca" opacity="0.8"/>
-  <path d="M90 340 C300 300, 430 420, 610 380" stroke="#fecaca" stroke-width="8" fill="none" opacity="0.85"/>
-  <circle cx="625" cy="378" r="8" fill="#fecaca"/>
-  <text x="90" y="420" fill="#e2e8f0" font-size="19" font-weight="500" font-family="Segoe UI, Arial, sans-serif">Біржа Каналів • Розділ 1</text>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="560" viewBox="0 0 1200 560" role="img" aria-label="Тривожні сигнали в угодах обміну: коли краще відмовитися: Сигнал 1. Гарантовані цифри"><defs><linearGradient id="gs90" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0c4a6e"/><stop offset="100%" stop-color="#0369a1"/></linearGradient></defs><rect width="1200" height="560" fill="url(#gs90)"/><circle cx="1120" cy="600" r="260" fill="#ffffff" opacity="0.06"/><circle cx="60" cy="-40" r="180" fill="#ffffff" opacity="0.05"/><circle cx="112" cy="110" r="38" fill="#fcd34d"/><text x="112" y="124" text-anchor="middle" fill="#0c4a6e" font-size="38" font-weight="800" font-family="Segoe UI, Arial, DejaVu Sans, sans-serif">1</text><text x="80" y="214" fill="#ffffff" font-size="38" font-weight="800" font-family="Segoe UI, Arial, DejaVu Sans, sans-serif">Сигнал 1. Гарантовані</text><text x="80" y="262" fill="#ffffff" font-size="38" font-weight="800" font-family="Segoe UI, Arial, DejaVu Sans, sans-serif">цифри</text><polygon points="920.0,120 1080,430 760,430" fill="#ffffff" stroke="#fcd34d" stroke-width="12" stroke-linejoin="round"/><rect x="910.0" y="220" width="20" height="114.0" rx="10" fill="#0c4a6e"/><circle cx="920.0" cy="385" r="14" fill="#0c4a6e"/></svg>

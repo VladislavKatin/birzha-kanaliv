@@ -1,17 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="560" viewBox="0 0 1200 560" role="img" aria-label="Red flags в угодах обміну каналами — 3. Аналітика та цикл ітерацій у темі: red flags в угодах обміну каналами">
-  <defs>
-    <linearGradient id="section-27" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#1d4ed8"/>
-      <stop offset="100%" stop-color="#dc2626"/>
-    </linearGradient>
-  </defs>
-  <rect width="1200" height="560" fill="url(#section-27)"/>
-  <rect x="46" y="46" width="1108" height="468" rx="24" fill="rgba(10,16,35,0.46)" stroke="rgba(255,255,255,0.20)"/>
-  <text x="90" y="140" fill="#dbeafe" font-size="22" font-weight="700" font-family="Segoe UI, Arial, sans-serif">Red flags в угодах обміну каналами</text>
-  <text x="90" y="198" fill="#ffffff" font-size="34" font-weight="800" font-family="Segoe UI, Arial, sans-serif">3. Аналітика та цикл ітерацій у темі: red flags в угодах обміну каналами</text>
-  <text x="90" y="248" fill="#f1f5f9" font-size="22" font-weight="500" font-family="Segoe UI, Arial, sans-serif">Практичний блок аналітики, логіки та SEO-візуалу</text>
-  <rect x="560" y="250" width="30" height="40" rx="6" fill="#fecaca" opacity="0.4"/><rect x="612" y="233" width="30" height="57" rx="6" fill="#fecaca" opacity="0.48000000000000004"/><rect x="664" y="216" width="30" height="74" rx="6" fill="#fecaca" opacity="0.56"/><rect x="716" y="199" width="30" height="91" rx="6" fill="#fecaca" opacity="0.64"/><rect x="768" y="182" width="30" height="108" rx="6" fill="#fecaca" opacity="0.72"/><rect x="820" y="165" width="30" height="125" rx="6" fill="#fecaca" opacity="0.8"/>
-  <path d="M90 340 C300 300, 430 420, 610 380" stroke="#fecaca" stroke-width="8" fill="none" opacity="0.85"/>
-  <circle cx="625" cy="378" r="8" fill="#fecaca"/>
-  <text x="90" y="420" fill="#e2e8f0" font-size="19" font-weight="500" font-family="Segoe UI, Arial, sans-serif">Біржа Каналів • Розділ 3</text>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="560" viewBox="0 0 1200 560" role="img" aria-label="Тривожні сигнали в угодах обміну: коли краще відмовитися: Сигнал 3. Прохання доступу до акаунта"><defs><linearGradient id="gs92" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0c4a6e"/><stop offset="100%" stop-color="#0369a1"/></linearGradient></defs><rect width="1200" height="560" fill="url(#gs92)"/><circle cx="1120" cy="600" r="260" fill="#ffffff" opacity="0.06"/><circle cx="60" cy="-40" r="180" fill="#ffffff" opacity="0.05"/><circle cx="112" cy="110" r="38" fill="#fcd34d"/><text x="112" y="124" text-anchor="middle" fill="#0c4a6e" font-size="38" font-weight="800" font-family="Segoe UI, Arial, DejaVu Sans, sans-serif">3</text><text x="80" y="214" fill="#ffffff" font-size="38" font-weight="800" font-family="Segoe UI, Arial, DejaVu Sans, sans-serif">Сигнал 3. Прохання доступу</text><text x="80" y="262" fill="#ffffff" font-size="38" font-weight="800" font-family="Segoe UI, Arial, DejaVu Sans, sans-serif">до акаунта</text><rect x="730" y="100" width="380" height="360" rx="18" fill="#ffffff" opacity="0.15"/><polyline points="758,382 830,331 902,348 974,263 1046,212 1089,161" fill="none" stroke="#ffffff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><polyline points="758,382 830,331 902,348 974,263 1046,212 1089,161" fill="none" stroke="#fcd34d" stroke-width="4"/></svg>

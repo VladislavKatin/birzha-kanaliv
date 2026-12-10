@@ -1,17 +1,1 @@
-<svg xmlns='http://www.w3.org/2000/svg' width='1200' height='700' viewBox='0 0 1200 700'>
-  <defs>
-    <linearGradient id='gs' x1='0' y1='0' x2='1' y2='1'>
-      <stop offset='0%' stop-color='hsl(276,68%,45%)'/>
-      <stop offset='100%' stop-color='hsl(164,88%,58%)'/>
-    </linearGradient>
-  </defs>
-  <rect width='1200' height='700' fill='url(#gs)'/>
-  <rect x='58' y='58' width='1084' height='584' rx='30' fill='rgba(255,255,255,0.16)'/>
-  <text x='100' y='200' fill='#ffffff' font-family='Segoe UI, Arial, sans-serif' font-size='46' font-weight='700'>Ілюстрація розділу 1</text>
-  <text x='100' y='275' fill='#ffffff' font-family='Segoe UI, Arial, sans-serif' font-size='26'>onboarding-flow-for-new-collab-partners</text>
-  <rect x='100' y='330' width='440' height='20' rx='10' fill='rgba(255,255,255,0.8)'/>
-  <rect x='100' y='370' width='620' height='20' rx='10' fill='rgba(255,255,255,0.62)'/>
-  <rect x='100' y='410' width='520' height='20' rx='10' fill='rgba(255,255,255,0.45)'/>
-  <circle cx='980' cy='220' r='86' fill='rgba(255,255,255,0.28)'/>
-  <circle cx='930' cy='500' r='122' fill='rgba(255,255,255,0.18)'/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="560" viewBox="0 0 1200 560" role="img" aria-label="Перша співпраця з новим партнером: як пройти шлях від заявки до публікації: Крок 1. Відгук на пропозицію"><defs><linearGradient id="gs90" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0c4a6e"/><stop offset="100%" stop-color="#0369a1"/></linearGradient></defs><rect width="1200" height="560" fill="url(#gs90)"/><circle cx="1120" cy="600" r="260" fill="#ffffff" opacity="0.06"/><circle cx="60" cy="-40" r="180" fill="#ffffff" opacity="0.05"/><circle cx="112" cy="110" r="38" fill="#fcd34d"/><text x="112" y="124" text-anchor="middle" fill="#0c4a6e" font-size="38" font-weight="800" font-family="Segoe UI, Arial, DejaVu Sans, sans-serif">1</text><text x="80" y="214" fill="#ffffff" font-size="38" font-weight="800" font-family="Segoe UI, Arial, DejaVu Sans, sans-serif">Крок 1. Відгук на</text><text x="80" y="262" fill="#ffffff" font-size="38" font-weight="800" font-family="Segoe UI, Arial, DejaVu Sans, sans-serif">пропозицію</text><path d="M920.0 110 L1048.0 160 L1032.0 320.0 Q920.0 460 920.0 460 Q920.0 460 808.0 320.0 L792.0 160 Z" fill="#ffffff" opacity="0.95"/><circle cx="920.0" cy="275.0" r="60.0" fill="#fcd34d"/><polygon points="900.8,248.0 900.8,302.0 950.0,275.0" fill="#ffffff"/><circle cx="1008.0" cy="386.4" r="26" fill="#22c55e"/><polyline points="996.3,386.4 1005.4,396.28 1021.0,377.29999999999995" fill="none" stroke="#fff" stroke-width="5.72" stroke-linecap="round" stroke-linejoin="round"/></svg>
