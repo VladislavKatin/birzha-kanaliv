@@ -108,6 +108,8 @@ const SITE_NAV_LINKS = [
     { href: '/blog', label: 'Блог' },
     { href: '/faq', label: 'Питання та відповіді' },
     { href: '/help', label: 'Довідка' },
+    { href: '/privacy', label: 'Політика конфіденційності' },
+    { href: '/terms', label: 'Умови використання' },
 ];
 
 function renderSiteNav(currentPath) {
