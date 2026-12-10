@@ -1,17 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="560" viewBox="0 0 1200 560" role="img" aria-label="Launch playbook для нового каналу через обміни — 3. Аналітика та цикл ітерацій у темі: launch playbook для нового каналу через обміни">
-  <defs>
-    <linearGradient id="section-33" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#005bbb"/>
-      <stop offset="100%" stop-color="#f59e0b"/>
-    </linearGradient>
-  </defs>
-  <rect width="1200" height="560" fill="url(#section-33)"/>
-  <rect x="46" y="46" width="1108" height="468" rx="24" fill="rgba(10,16,35,0.46)" stroke="rgba(255,255,255,0.20)"/>
-  <text x="90" y="140" fill="#dbeafe" font-size="22" font-weight="700" font-family="Segoe UI, Arial, sans-serif">Launch playbook для нового каналу через обміни</text>
-  <text x="90" y="198" fill="#ffffff" font-size="34" font-weight="800" font-family="Segoe UI, Arial, sans-serif">3. Аналітика та цикл ітерацій у темі: launch playbook для нового каналу через обміни</text>
-  <text x="90" y="248" fill="#f1f5f9" font-size="22" font-weight="500" font-family="Segoe UI, Arial, sans-serif">Практичний блок аналітики, логіки та SEO-візуалу</text>
-  <rect x="560" y="159" width="30" height="131" rx="6" fill="#fde68a" opacity="0.4"/><rect x="612" y="142" width="30" height="148" rx="6" fill="#fde68a" opacity="0.48000000000000004"/><rect x="664" y="245" width="30" height="45" rx="6" fill="#fde68a" opacity="0.56"/><rect x="716" y="228" width="30" height="62" rx="6" fill="#fde68a" opacity="0.64"/><rect x="768" y="211" width="30" height="79" rx="6" fill="#fde68a" opacity="0.72"/><rect x="820" y="194" width="30" height="96" rx="6" fill="#fde68a" opacity="0.8"/>
-  <path d="M90 340 C300 300, 430 420, 610 380" stroke="#fde68a" stroke-width="8" fill="none" opacity="0.85"/>
-  <circle cx="625" cy="378" r="8" fill="#fde68a"/>
-  <text x="90" y="420" fill="#e2e8f0" font-size="19" font-weight="500" font-family="Segoe UI, Arial, sans-serif">Біржа Каналів • Розділ 3</text>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="560" viewBox="0 0 1200 560" role="img" aria-label="Як новому каналу почати обміни на Біржі Каналів: план на перший місяць: Тиждень 3: перші відгуки на пропозиції"><defs><linearGradient id="gs82" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#1d4ed8"/><stop offset="100%" stop-color="#4f46e5"/></linearGradient></defs><rect width="1200" height="560" fill="url(#gs82)"/><circle cx="1120" cy="600" r="260" fill="#ffffff" opacity="0.06"/><circle cx="60" cy="-40" r="180" fill="#ffffff" opacity="0.05"/><circle cx="112" cy="110" r="38" fill="#a7f3d0"/><text x="112" y="124" text-anchor="middle" fill="#1d4ed8" font-size="38" font-weight="800" font-family="Segoe UI, Arial, DejaVu Sans, sans-serif">3</text><text x="80" y="214" fill="#ffffff" font-size="38" font-weight="800" font-family="Segoe UI, Arial, DejaVu Sans, sans-serif">Тиждень 3: перші відгуки</text><text x="80" y="262" fill="#ffffff" font-size="38" font-weight="800" font-family="Segoe UI, Arial, DejaVu Sans, sans-serif">на пропозиції</text><path d="M920.0 110 L1048.0 160 L1032.0 320.0 Q920.0 460 920.0 460 Q920.0 460 808.0 320.0 L792.0 160 Z" fill="#ffffff" opacity="0.95"/><circle cx="920.0" cy="275.0" r="60.0" fill="#a7f3d0"/><polygon points="900.8,248.0 900.8,302.0 950.0,275.0" fill="#ffffff"/><circle cx="1008.0" cy="386.4" r="26" fill="#22c55e"/><polyline points="996.3,386.4 1005.4,396.28 1021.0,377.29999999999995" fill="none" stroke="#fff" stroke-width="5.72" stroke-linecap="round" stroke-linejoin="round"/></svg>
