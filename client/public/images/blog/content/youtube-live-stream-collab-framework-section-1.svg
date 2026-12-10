@@ -1,17 +1,1 @@
-<svg xmlns='http://www.w3.org/2000/svg' width='1200' height='700' viewBox='0 0 1200 700'>
-  <defs>
-    <linearGradient id='gs' x1='0' y1='0' x2='1' y2='1'>
-      <stop offset='0%' stop-color='hsl(237,68%,45%)'/>
-      <stop offset='100%' stop-color='hsl(113,88%,58%)'/>
-    </linearGradient>
-  </defs>
-  <rect width='1200' height='700' fill='url(#gs)'/>
-  <rect x='58' y='58' width='1084' height='584' rx='30' fill='rgba(255,255,255,0.16)'/>
-  <text x='100' y='200' fill='#ffffff' font-family='Segoe UI, Arial, sans-serif' font-size='46' font-weight='700'>Ілюстрація розділу 1</text>
-  <text x='100' y='275' fill='#ffffff' font-family='Segoe UI, Arial, sans-serif' font-size='26'>youtube-live-stream-collab-framework</text>
-  <rect x='100' y='330' width='440' height='20' rx='10' fill='rgba(255,255,255,0.8)'/>
-  <rect x='100' y='370' width='620' height='20' rx='10' fill='rgba(255,255,255,0.62)'/>
-  <rect x='100' y='410' width='520' height='20' rx='10' fill='rgba(255,255,255,0.45)'/>
-  <circle cx='980' cy='220' r='86' fill='rgba(255,255,255,0.28)'/>
-  <circle cx='930' cy='500' r='122' fill='rgba(255,255,255,0.18)'/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="560" viewBox="0 0 1200 560" role="img" aria-label="Спільний стрім на YouTube: як підготувати і провести ефір з гостем: Чому стрім — сильний формат співпраці"><defs><linearGradient id="gs40" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#1e3a8a"/><stop offset="100%" stop-color="#0ea5e9"/></linearGradient></defs><rect width="1200" height="560" fill="url(#gs40)"/><circle cx="1120" cy="600" r="260" fill="#ffffff" opacity="0.06"/><circle cx="60" cy="-40" r="180" fill="#ffffff" opacity="0.05"/><circle cx="112" cy="110" r="38" fill="#facc15"/><text x="112" y="124" text-anchor="middle" fill="#1e3a8a" font-size="38" font-weight="800" font-family="Segoe UI, Arial, DejaVu Sans, sans-serif">1</text><text x="80" y="214" fill="#ffffff" font-size="38" font-weight="800" font-family="Segoe UI, Arial, DejaVu Sans, sans-serif">Чому стрім — сильний</text><text x="80" y="262" fill="#ffffff" font-size="38" font-weight="800" font-family="Segoe UI, Arial, DejaVu Sans, sans-serif">формат співпраці</text><circle cx="832.0" cy="280.0" r="114.0" fill="#ffffff"/><polygon points="795.52,228.7 795.52,331.3 889.0,280.0" fill="#facc15"/><circle cx="1008.0" cy="280.0" r="106.4" fill="#ffffff"/><line x1="1008.0" y1="280.0" x2="1008.0" y2="204.0" stroke="#1e3a8a" stroke-width="10" stroke-linecap="round"/><line x1="1008.0" y1="280.0" x2="1061.2" y2="302.8" stroke="#facc15" stroke-width="10" stroke-linecap="round"/></svg>
