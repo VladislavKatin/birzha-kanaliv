@@ -16,7 +16,8 @@ export function runBlogArticlesUnitTests() {
     assert.equal(article.tags.includes('Репутація'), true);
     assert.equal(article.sections.length > 0, true);
     assert.equal(Array.isArray(article.faq), true);
-    assert.equal(Array.isArray(article.chart.data), true);
+    // Charts are optional: rewritten articles only keep honest worked examples.
+    assert.equal(article.chart === undefined || Array.isArray(article.chart.data), true);
 
     const tags = getAllBlogTags();
     assert.equal(tags.includes('All'), true);

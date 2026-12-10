@@ -45,7 +45,7 @@ export function buildBlogCollectionJsonLd(articles = []) {
             '@type': 'BlogPosting',
             headline: article.title,
             description: article.excerpt,
-            image: toAbsoluteUrl(article.coverImage),
+            image: toAbsoluteUrl(article.ogImage || article.coverImage),
             datePublished: article.publishedAtIso || article.publishedAt,
             url: `${BASE_URL}/blog/${article.slug}`,
         })),
@@ -62,7 +62,7 @@ export function buildBlogArticleJsonLd(article) {
         '@type': 'BlogPosting',
         headline: article.title,
         description: article.seoDescription,
-        image: toAbsoluteUrl(article.coverImage),
+        image: toAbsoluteUrl(article.ogImage || article.coverImage),
         datePublished: article.publishedAtIso || article.publishedAt,
         dateModified: article.updatedAtIso || article.publishedAtIso || article.publishedAt,
         author: {
