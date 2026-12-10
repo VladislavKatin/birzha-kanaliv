@@ -1,4 +1,4 @@
-﻿.public-layout {
+.public-layout {
     min-height: 100vh;
     display: flex;
     flex-direction: column;
@@ -44,14 +44,15 @@
 }
 
 .youtube-logo-mark {
-    width: 34px;
-    height: 24px;
-    border-radius: 8px;
-    background: #ff0000;
+    /* Own brand mark (matches the app icon), not the YouTube logo. */
+    width: 30px;
+    height: 30px;
+    border-radius: 9px;
+    background: linear-gradient(145deg, #4e46e3 0%, #2a2f8f 55%, #141b39 100%);
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    box-shadow: 0 6px 14px rgba(255, 0, 0, 0.26);
+    box-shadow: 0 6px 14px rgba(46, 41, 160, 0.28);
 }
 
 .youtube-logo-play {
@@ -60,7 +61,7 @@
     border-top: 6px solid transparent;
     border-bottom: 6px solid transparent;
     border-left: 10px solid #ffffff;
-    margin-left: 2px;
+    margin-left: 3px;
 }
 
 .navbar-logo-text {
