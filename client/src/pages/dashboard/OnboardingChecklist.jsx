@@ -18,10 +18,10 @@ export default function OnboardingChecklist({ stats, notificationDone = false })
             },
             {
                 key: 'offer',
-                title: 'Активувати канал у каталозі',
+                title: 'Надіслати або отримати першу пропозицію',
                 done: Number(stats?.outgoingSwaps || 0) > 0 || Number(stats?.incomingSwaps || 0) > 0,
                 action: () => navigate('/dashboard/offers'),
-                actionLabel: 'До пропозицій',
+                actionLabel: 'До каталогу',
             },
             {
                 key: 'exchange',
