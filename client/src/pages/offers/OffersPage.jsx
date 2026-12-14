@@ -277,7 +277,7 @@ export default function OffersPage() {
                                     </span>
                                     <span className="offer-card-subs">{formatNumber(offer.channel?.subscribers)} підписників</span>
                                 </div>
-                                <span className={`offer-type-badge ${offer.type}`}>{offer.type === 'subs' ? 'Підписники' : 'Перегляди'}</span>
+                                <span className={`offer-type-badge ${offer.type}`}>{offer.type === 'views' ? 'Спільне відео' : 'Колаборація'}</span>
                             </div>
 
                             {offer.description && (
