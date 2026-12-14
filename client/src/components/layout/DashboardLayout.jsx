@@ -214,7 +214,7 @@ export default function DashboardLayout() {
                 <div className="sidebar-header">
                     <Link to="/" className="sidebar-logo" onClick={() => setSidebarOpen(false)} aria-label="Перейти на лендинг">
                         <span className="logo-icon" aria-hidden="true">
-                            <Icon name="youtube" size={18} />
+                            <span className="logo-icon-play" />
                         </span>
                         <span className="logo-text">Біржа Каналів</span>
                     </Link>

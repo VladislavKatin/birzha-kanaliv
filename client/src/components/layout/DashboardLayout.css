@@ -112,10 +112,20 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    background: linear-gradient(140deg, #ff2c22, #ff5a4f);
+    /* Own brand mark (matches the app icon), not the YouTube logo. */
+    background: linear-gradient(145deg, #4e46e3 0%, #2a2f8f 55%, #141b39 100%);
     color: #ffffff;
     border-radius: 11px;
-    box-shadow: 0 8px 16px rgba(255, 44, 34, 0.24);
+    box-shadow: 0 8px 16px rgba(46, 41, 160, 0.28);
+}
+
+.logo-icon-play {
+    width: 0;
+    height: 0;
+    border-top: 7px solid transparent;
+    border-bottom: 7px solid transparent;
+    border-left: 12px solid #ffffff;
+    margin-left: 3px;
 }
 
 .logo-text {
