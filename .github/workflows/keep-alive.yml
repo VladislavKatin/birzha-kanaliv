@@ -1,17 +1,46 @@
 name: Keep API awake
 
 # Render free instances sleep after 15 minutes without traffic, and the first
-# visitor then waits up to a minute. Pinging /health every 10 minutes keeps the
-# API warm. One always-on service fits Render's free 750 hours a month.
+# visitor then waits up to a minute (sign-in can time out). GitHub runs
+# scheduled workflows late and rarely (in practice 1-2 times a day), so a
+# single ping per run is not enough.
+#
+# Instead each run stays up for about 5.7 hours, pings /health every 5
+# minutes, and then starts the next run itself (workflow_dispatch is allowed
+# with GITHUB_TOKEN). The schedule below only restarts the chain if it ever
+# breaks. Actions minutes are free for public repositories, and one
+# always-on service fits Render's free 750 hours a month.
 on:
   schedule:
-    - cron: '*/10 * * * *'
+    - cron: '7 */6 * * *'
   workflow_dispatch:
+
+# A newer run replaces an older one, so there is always exactly one pinger.
+concurrency:
+  group: keep-api-awake
+  cancel-in-progress: true
+
+permissions:
+  actions: write
+  contents: read
 
 jobs:
   ping:
     runs-on: ubuntu-latest
-    timeout-minutes: 3
+    timeout-minutes: 350
     steps:
-      - name: Ping API health check
-        run: curl -fsS --max-time 90 --retry 2 --retry-delay 10 https://api.birzha-kanaliv.biz.ua/health || echo "API did not answer"
+      - name: Ping API health check every 5 minutes
+        run: |
+          for i in $(seq 1 68); do
+            code=$(curl -s -o /dev/null -w '%{http_code}' --max-time 90 --retry 2 --retry-delay 10 \
+              https://api.birzha-kanaliv.biz.ua/health || true)
+            echo "$(date -u +%H:%M) ping $i: HTTP $code"
+            sleep 300
+          done
+
+      - name: Start the next run
+        # Not on cancel: a newer run already took over.
+        if: ${{ !cancelled() }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run keep-alive.yml --repo "$GITHUB_REPOSITORY" --ref main
