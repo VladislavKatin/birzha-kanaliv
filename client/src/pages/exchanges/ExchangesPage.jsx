@@ -308,7 +308,7 @@ export default function ExchangesPage() {
                             <div className="exchange-meta">
                                 {exchange.offer && (
                                     <span className="exchange-type">
-                                        {exchange.offer.type === 'subs' ? 'Підписники' : 'Перегляди'}
+                                        {exchange.offer.type === 'views' ? 'Спільне відео' : 'Колаборація'}
                                     </span>
                                 )}
                                 {exchange.offer?.description && (
