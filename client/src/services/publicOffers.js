@@ -96,14 +96,14 @@ export function formatPublicNumber(value) {
 }
 
 export function getOfferTypeLabel(type) {
-    return type === 'views' ? 'Перегляди' : 'Підписники';
+    return type === 'views' ? 'Спільне відео' : 'Колаборація';
 }
 
 export function normalizeOfferDescription(description, channelTitle = '') {
     const normalized = normalizeDisplayText(description, '');
     if (!normalized) return '';
     if (hasBrokenEncodingArtifacts(normalized)) {
-        return `Автоматична пропозиція каналу ${normalizeDisplayText(channelTitle, 'без назви')}.`;
+        return `Канал «${normalizeDisplayText(channelTitle, 'без назви')}» відкритий до колаборацій.`;
     }
     return normalized;
 }

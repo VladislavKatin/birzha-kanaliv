@@ -16,8 +16,8 @@ import {
 export function runPublicOffersUnitTests() {
     assert.equal(formatPublicNumber(1530), '1.5K');
     assert.equal(formatPublicNumber(12), '12');
-    assert.equal(getOfferTypeLabel('subs'), 'Підписники');
-    assert.equal(getOfferTypeLabel('views'), 'Перегляди');
+    assert.equal(getOfferTypeLabel('subs'), 'Колаборація');
+    assert.equal(getOfferTypeLabel('views'), 'Спільне відео');
     assert.equal(buildOfferDetailsPath('abc-1'), '/offers/abc-1');
 
     assert.equal(isDemoChannel({ channelId: 'UC_DEMO_SAMPLE' }), true);
