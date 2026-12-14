@@ -1,7 +1,7 @@
 ﻿const { Op } = require('sequelize');
 
 function buildAutoOfferDescription(channelTitle) {
-    return `Автоматична пропозиція каналу ${channelTitle || 'без назви'}.`;
+    return `Канал «${channelTitle || 'без назви'}» відкритий до колаборацій: взаємні згадки, спільні відео, рекомендації в кінцевій заставці. Напишіть, що пропонуєте.`;
 }
 
 async function ensureAutoOffersForChannels({
