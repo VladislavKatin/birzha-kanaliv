@@ -519,7 +519,7 @@ export default function OutgoingSwapsPage() {
                                 <div className="swap-item-details">
                                     {urgency && <span className={urgency.className}>{urgency.text}</span>}
                                     <span className="swap-item-type">
-                                        Тип: {swap.offer?.type === 'subs' ? 'Підписники' : 'Перегляди'}
+                                        Тип: {swap.offer?.type === 'views' ? 'Спільне відео' : 'Колаборація'}
                                     </span>
                                     {swap.offer?.description && <p className="swap-item-desc">{swap.offer.description}</p>}
                                     {swap.compatibility && (
